@@ -1,0 +1,181 @@
+#+TITLE: Pacote 04 — Planejamento Estratégico e Priorização
+#+AUTHOR: GEPIS
+#+LANGUAGE: pt_BR
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:t
+
+* Visão Geral do Pacote
+Este pacote reúne as /features/ de elaboração, atualização periódica, fixação de
+metas, diagnóstico participativo, ranqueamento de causas e priorização exequível
+do Plano Estratégico de Permanência e Êxito. Responde diretamente às
+determinações e recomendações dos *itens 9.1 (9.1.1, 9.1.2), 9.3.1 (9.3.1.1,
+9.3.1.2) e 9.3.2* e aos *Achados 3.2, 3.4 e 3.5* do *Acórdão nº 986/2024 – TCU –
+Plenário* (TC 014.924/2023-4), estruturando o processo conforme o *Modelo
+Lógico* (Figura 2 do Relatório) e a *Nota Informativa 138/2015/DPE/DDR/SETEC/MEC*.
+
+* Casos de Uso
+
+** UC-04.01 Elaborar e Atualizar Plano Estratégico Alinhado ao PDI e ao Modelo Lógico
+:PROPERTIES:
+:ID:                 UC-04.01
+:PACOTE:             04-planejamento-estrategico-e-priorizacao
+:ATOR_PRINCIPAL:     Coordenador Geral
+:ATORES_SECUNDARIOS: Diretor de Escola, Coordenador de Curso, Diretor Acadêmico, Diretor de Serviços
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, itens 9.1, 9.1.2, 9.3.1; Achado 3.4 (itens 57-69); Figura 2 (Modelo Lógico)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Gestão do Ciclo de Vida do Plano Estratégico de Permanência e Êxito.
+- *Referência ao Acórdão:*
+  Atende aos *itens 9.1 e 9.1.2* (determinação de regulamentar a estratégia de
+  acesso, permanência e êxito com base na metodologia do *modelo lógico* e
+  *atualização periódica* vinculada à vigência dos Planos de Desenvolvimento
+  Institucionais — PDI) e ao *item 9.3.1* do Acórdão nº 986/2024 – TCU –
+  Plenário, que recomenda às instituições *"a atualização periódica da estratégia
+  de permanência e êxito dos estudantes, do diagnóstico da evasão e das ações de
+  intervenção, caso ainda não tenham realizado, adotando-se como referência a
+  vigência dos planos de desenvolvimento institucionais"*. Evita o problema do
+  *Achado 3.4* (planos desatualizados baseados em evidências obsoletas).
+- *Descrição:* Estrutura o plano estratégico no formato de Modelo Lógico (insumos,
+  processos, produtos, resultados/impactos), vincula sua vigência ao PDI e emite
+  alertas automáticos de revisão quando um novo PDI é aprovado ou na
+  periodicidade definida.
+- *Pré-condições:* Vigência do PDI da instituição cadastrada no sistema e
+  comissão interna instituída (Fase 1 da Nota Informativa 138/2015).
+- *Fluxo Principal:*
+  1. O *Coordenador Geral* inicia novo ciclo do Plano Estratégico (ou revisão de
+     ciclo vigente) vinculado ao PDI atual.
+  2. O sistema disponibiliza estrutura guiada pelo Modelo Lógico (causas/insumos,
+     recursos humanos/financeiros/infraestrutura, processos das 5 fases da NI
+     138/2015, produtos e metas de impacto).
+  3. O *Coordenador de Curso*, o *Diretor Acadêmico* e o *Diretor de Serviços*
+     contribuem com informações de suas respectivas áreas (cursos, dados
+     acadêmicos e disponibilidade docente/administrativa).
+  4. O *Diretor de Escola* revisa e aprova formalmente a versão vigente do Plano
+     Estratégico, publicando-a para acompanhamento da comunidade escolar.
+  5. O sistema monitora a data de vigência do PDI e notifica o *Diretor de
+     Escola* e o *Coordenador Geral* caso haja novo PDI sem plano atualizado.
+- *Pós-condições:* Plano Estratégico vigente, versionado, alinhado ao PDI e
+  baseado no Modelo Lógico.
+
+** UC-04.02 Fixar Metas Graduais de Elevação das Taxas de Conclusão (PNE)
+:PROPERTIES:
+:ID:                 UC-04.02
+:PACOTE:             04-planejamento-estrategico-e-priorizacao
+:ATOR_PRINCIPAL:     Diretor de Escola
+:ATORES_SECUNDARIOS: Coordenador Geral, Coordenador de Curso, Diretor Acadêmico
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.1.1 e 9.3.1.2; Achado 3.2 (itens 36-43)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Gestão de Metas de Eficiência Acadêmica e Conclusão por Curso/Nível.
+- *Referência ao Acórdão:*
+  Atende ao *item 9.1.1* e ao *Achado 3.2 (itens 36-43)* do Acórdão nº 986/2024
+  – TCU – Plenário, que aponta a ausência de parâmetros objetivos e determina a
+  *"fixação metas, pelas instituições de ensino, de elevação gradual das taxas de
+  conclusão dos cursos técnicos e de graduação, adotando-se como referência as
+  Estratégias 11.11 e 12.3 do Plano Nacional de Educação 2014-2024 [meta de 90%],
+  ou estratégia/objetivo equivalente que vier a ser estabelecido no Novo PNE"*.
+  Contempla também atenção específica aos cursos de licenciatura (*item 9.3.1.2*).
+- *Descrição:* Permite definir metas anuais e plurianuais de elevação gradual da
+  taxa de conclusão (índice de eficiência acadêmica) e redução da evasão por
+  nível de ensino e por curso, comparando a trajetória real com a meta de
+  referência do PNE.
+- *Pré-condições:* Série histórica de eficiência acadêmica e evasão por curso
+  disponível no sistema.
+- *Fluxo Principal:*
+  1. O *Coordenador Geral* e o *Diretor Acadêmico* apresentam a linha de base das
+     taxas de conclusão dos cursos técnicos, de graduação e, em destaque, dos
+     cursos de licenciatura.
+  2. O *Coordenador de Curso* propõe metas anuais graduais de elevação da taxa de
+     conclusão e redução da evasão para seu curso, tendo como horizonte a meta de
+     90% das Estratégias 11.11 e 12.3 do PNE (ou equivalente do Novo PNE).
+  3. O *Diretor de Escola* consolida, ajusta e homologa as metas por curso e da
+     unidade escolar no Plano Estratégico.
+  4. O sistema passa a exibir a curva "Realizado × Meta" nos painéis de
+     acompanhamento (Pacotes 03 e 06).
+- *Pós-condições:* Metas objetivas de elevação gradual da conclusão registradas e
+  vinculadas aos cursos e ao Plano Estratégico.
+
+** UC-04.03 Realizar Diagnóstico Participativo e Ranquear Causas da Evasão
+:PROPERTIES:
+:ID:                 UC-04.03
+:PACOTE:             04-planejamento-estrategico-e-priorizacao
+:ATOR_PRINCIPAL:     Coordenador Geral
+:ATORES_SECUNDARIOS: Coordenador de Curso, Professor, Aluno, Responsável pelo aluno, Familiares, Funcionário da Secretaria
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.3.2; Achado 3.5 (itens 71-79); Nota Informativa 138/2015 (Fases 2 e 3)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Motor de Diagnóstico Qualitativo/Quantitativo e Ranqueamento de Fatores de Evasão.
+- *Referência ao Acórdão:*
+  Atende diretamente ao *item 9.3.2* e ao *Achado 3.5 (itens 71-79)* do Acórdão
+  nº 986/2024 – TCU – Plenário, que recomenda a *"priorização das ações de
+  intervenção com base no ranqueamento das principais causas e fatores
+  associados à evasão"* e destaca a necessidade de diagnóstico quantitativo e
+  qualitativo participativo por campus e por curso (*item 73*, citando a Fase 3
+  da Nota Informativa 138/2015).
+- *Descrição:* Combina os dados quantitativos de trajetória e motivos de
+  evasão (UC-01.04) com consultas qualitativas aplicadas aos segmentos da
+  comunidade escolar, gerando um ranking ponderado dos principais fatores
+  associados à evasão por escola e por curso.
+- *Pré-condições:* Dados quantitativos de evasão/retenção consolidados e
+  instrumento de consulta qualitativa configurado.
+- *Fluxo Principal:*
+  1. O *Coordenador Geral* abre o ciclo de diagnóstico quantitativo e qualitativo.
+  2. O sistema consolida automaticamente os dados quantitativos (frequência,
+     reprovações, perfil socioeconômico, motivos de desligamento registrados pelo
+     *Funcionário da Secretaria*).
+  3. O sistema disponibiliza questionários/escutas qualitativas para *Aluno*,
+     *Responsável pelo aluno*, *Familiares*, *Professor* e *Coordenador de Curso*
+     identificarem e pontuarem fatores individuais, internos e externos que
+     dificultam a permanência.
+  4. O *Coordenador Geral* e os *Coordenadores de Curso* consolidam os achados e
+     aplicam critérios objetivos (frequência de ocorrência, gravidade/impacto na
+     evasão e recorrência em grupos vulneráveis ou licenciaturas).
+  5. O sistema gera e ordena o *Ranking Oficial de Causas e Fatores de Evasão*
+     por curso e para a instituição.
+- *Pós-condições:* Ranking documentado e atualizado das causas de evasão, pronto
+  para orientar a seleção e priorização de ações no UC-04.04.
+
+** UC-04.04 Priorizar Ações de Intervenção com Análise de Exequibilidade
+:PROPERTIES:
+:ID:                 UC-04.04
+:PACOTE:             04-planejamento-estrategico-e-priorizacao
+:ATOR_PRINCIPAL:     Coordenador Geral
+:ATORES_SECUNDARIOS: Diretor de Escola, Coordenador de Curso, Diretor de Serviços, Diretor Acadêmico
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.3.2; item 9.3.1.1; item 9.3.1.2; Achado 3.5 (itens 71-78)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Matriz de Priorização e Análise de Viabilidade de Ações de Intervenção.
+- *Referência ao Acórdão:*
+  Atende ao *item 9.3.2* e ao *Achado 3.5 (itens 75 e 78)* do Acórdão nº
+  986/2024 – TCU – Plenário, que recomenda *"evitando-se a elaboração de ações
+  de intervenção em quantidade excessiva e sem viabilidade prática de execução"*,
+  determinando que *"a elaboração de elevada quantidade de ações de
+  exequibilidade improvável deveria dar lugar a uma lista menor de alternativas
+  viáveis, factíveis e controláveis, selecionadas a partir de análise de
+  aspectos de disponibilidade de recursos, pessoal e capacidade administrativa das
+  instituições de ensino"*. Também assegura priorização para grupos vulneráveis
+  (*item 9.3.1.1*) e licenciaturas (*item 9.3.1.2*).
+- *Descrição:* Vincula obrigatoriamente cada ação proposta a uma causa do ranking
+  (UC-04.03) e exige avaliação de exequibilidade (recursos financeiros, pessoal e
+  capacidade administrativa) antes de aprovar a ação no Plano Estratégico.
+- *Pré-condições:* Ranking de causas concluído (UC-04.03) e levantamento de
+  capacidade de pessoal/recursos disponível.
+- *Fluxo Principal:*
+  1. O *Coordenador Geral* e os *Coordenadores de Curso* cadastram propostas de
+     ações de intervenção vinculando cada ação a uma ou mais causas ranqueadas
+     (e indicando se atende grupos vulneráveis ou licenciaturas).
+  2. Para cada ação, o *Diretor de Serviços* (quanto à carga horária/pessoal
+     docente), o *Diretor Acadêmico* (quanto à capacidade da secretaria/sistemas)
+     e o *Diretor de Escola* (quanto a recursos orçamentários e infraestrutura)
+     informam a viabilidade prática.
+  3. O sistema calcula um escore de prioridade combinando *peso da causa no
+     ranking* × *exequibilidade* e alerta caso a quantidade de ações supere a
+     capacidade operacional estimada da escola.
+  4. O *Diretor de Escola* aprova a lista enxuta e priorizada de ações factíveis,
+     definindo responsáveis, prazos e indicadores de entrega.
+- *Pós-condições:* Carteira de ações priorizadas, exequíveis e vinculadas às
+  principais causas de evasão.

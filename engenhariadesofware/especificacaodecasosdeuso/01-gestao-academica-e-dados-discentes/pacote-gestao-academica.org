@@ -1,0 +1,214 @@
+#+TITLE: Pacote 01 — Gestão Acadêmica e Dados Discentes
+#+AUTHOR: GEPIS
+#+LANGUAGE: pt_BR
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:t
+
+* Visão Geral do Pacote
+Este pacote agrupa as /features/ e casos de uso responsáveis pelo cadastro,
+coleta, atualização e validação de dados discentes, socioeconômicos e de
+trajetória acadêmica, garantindo a qualidade das estatísticas oficiais enviadas à
+Plataforma Nilo Peçanha (PNP) e a redução de lacunas informacionais apontadas no
+*Acórdão nº 986/2024 – TCU – Plenário* (TC 014.924/2023-4).
+
+* Casos de Uso
+
+** UC-01.01 Coletar e Atualizar Dados de Cor/Raça e Renda Familiar Per Capita
+:PROPERTIES:
+:ID:                 UC-01.01
+:PACOTE:             01-gestao-academica-e-dados-discentes
+:ATOR_PRINCIPAL:     Funcionário da Secretaria
+:ATORES_SECUNDARIOS: Aluno, Responsável pelo aluno, Diretor Acadêmico
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.3.4; Achado 3.8 (itens 103-108, 113-116, 118-122)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Módulo de Coleta Socioeconômica Contínua (Ingressantes e Matrículas em Curso).
+- *Referência ao Acórdão:*
+  Atende diretamente ao *item 9.3.4* do Acórdão nº 986/2024 – TCU – Plenário, que
+  recomenda às instituições de ensino a *"coleta de informações de cor/raça e de
+  renda familiar per capita dos estudantes para disseminação anual na Plataforma
+  Nilo Peçanha, abrangendo tanto os novos ingressantes, quanto os estudantes com
+  matrícula em curso, dos quais ainda não foram coletadas essas informações"*.
+  Conforme o *Achado 3.8 (itens 105-108, 113-116 e 122)*, as maiores taxas de
+  evasão em 2022 ocorreram justamente nos registros com informação "não declarada"
+  (53,21% na graduação e 43,34% nos técnicos por raça; 60,27% na graduação e
+  49,84% nos técnicos por renda), buscando-se reduzir o percentual de não
+  informação para menos de 10%.
+- *Descrição:* Permite a coleta estruturada de autodeclaração de cor/raça e
+  renda familiar per capita no ato da matrícula e por meio de campanhas de
+  recadastramento para alunos com matrícula em curso sem essa informação.
+- *Pré-condições:*
+  1. Estudante ingressante em processo de matrícula ou estudante com matrícula
+     ativa com campo =cor/raça= ou =renda per capita= marcado como "não declarada".
+  2. Parametrização das categorias oficiais do Guia de Referência Metodológica da PNP.
+- *Fluxo Principal:*
+  1. No ato da matrícula (ou via portal do estudante em campanha semestral), o
+     sistema apresenta formulário com os campos de cor/raça e renda familiar per capita.
+  2. O *Aluno* ou o *Responsável pelo aluno* (quando menor ou incapaz) preenche os
+     dados, visualizando nota explicativa sobre a importância da informação para
+     políticas públicas de permanência (conforme item 119 do Relatório do Acórdão 986/2024).
+  3. Caso o preenchimento ocorra presencialmente, o *Funcionário da Secretaria*
+     registra os dados no sistema mediante conferência documental, quando aplicável.
+  4. O sistema valida o formato, calcula automaticamente a renda familiar per capita
+     a partir da renda bruta familiar e do número de dependentes e registra a data
+     de atualização.
+  5. O *Diretor Acadêmico* acompanha o painel de completude dos dados por curso e
+     identifica turmas/campi abaixo da meta institucional (< 10% sem declaração).
+- *Fluxos Alternativos:*
+  - *A1 — Opção expressa por não declarar:* Caso o *Aluno* ou *Responsável pelo
+    aluno* opte formalmente por não declarar (art. 118, "a", do Relatório), o
+    sistema exige confirmação explícita da recusa para diferenciá-la de "ausência de coleta".
+  - *A2 — Pendência em matrícula em curso:* Na rematrícula ou acesso ao portal, o
+    sistema exibe lembrete não bloqueante solicitando a atualização dos dados faltantes.
+- *Pós-condições:* Dados socioeconômicos armazenados com histórico de versão e
+  disponíveis para o cálculo de risco e exportação anual à PNP.
+
+** UC-01.02 Registrar e Validar Dados de Estudantes com Deficiência e Quilombolas
+:PROPERTIES:
+:ID:                 UC-01.02
+:PACOTE:             01-gestao-academica-e-dados-discentes
+:ATOR_PRINCIPAL:     Funcionário da Secretaria
+:ATORES_SECUNDARIOS: Aluno, Responsável pelo aluno, Diretor Acadêmico
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.2 e 9.3.1.1; Achado 3.8 (itens 109-110, 117, 121)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Cadastro Inclusivo de Estudantes com Deficiência e Quilombolas.
+- *Referência ao Acórdão:*
+  Atende ao *item 9.2* do Acórdão nº 986/2024 – TCU – Plenário, que recomenda a
+  *"coleta, validação e disseminação na Plataforma Nilo Peçanha de dados e
+  estatísticas oficiais sobre estudantes com deficiência e estudantes quilombolas
+  matriculados nas instituições de ensino da Rede Federal EPCT, abrangendo tanto
+  os novos ingressantes, quanto os estudantes com matrícula em curso"*, em
+  alinhamento às Estratégias 11.9 e 11.10 do PNE (Lei 13.005/2014) e à Lei
+  14.723/2023 (Lei de Cotas). Conforme o *item 110 do Relatório (Achado 3.8)*,
+  adota como padrão referencial os campos dos Censos Escolar e da Educação
+  Superior do Inep (deficiência, transtorno global do desenvolvimento ou altas
+  habilidades/superdotação, por tipo). Também apoia o *item 9.3.1.1* (atenção a
+  grupos vulneráveis socioeconomicamente).
+- *Descrição:* Permite o registro detalhado de deficiência, transtorno global do
+  desenvolvimento (TGD), altas habilidades/superdotação e pertencimento a
+  comunidade quilombola, tanto para ingressantes quanto para alunos já matriculados.
+- *Pré-condições:* Tabela padronizada de tipos de deficiência/TGD/altas habilidades
+  (padrão Inep) configurada no sistema.
+- *Fluxo Principal:*
+  1. O *Aluno* ou *Responsável pelo aluno* informa no formulário cadastral ou de
+     recadastramento se possui deficiência/TGD/altas habilidades (com seleção por
+     tipo) e/ou se é oriundo de comunidade quilombola.
+  2. O *Funcionário da Secretaria* recebe a declaração e, quando necessário para
+     políticas afirmativas ou atendimento especializado, anexa a documentação
+     comprobatória digitalizada.
+  3. O sistema sinaliza o estudante para eventual necessidade de acessibilidade ou
+     acompanhamento pedagógico específico.
+  4. O *Diretor Acadêmico* audita e valida os registros antes da consolidação para
+     os censos oficiais e para a Plataforma Nilo Peçanha.
+- *Fluxos Alternativos:*
+  - *A1 — Levantamento em matrículas em curso:* O *Funcionário da Secretaria* gera
+    lista de estudantes ativos sem informação preenchida e dispara solicitação de
+    atualização via portal ou atendimento presencial.
+- *Pós-condições:* Estudantes com deficiência e quilombolas devidamente
+  identificados na base acadêmica para estatísticas oficiais e ações afirmativas.
+
+** UC-01.03 Registrar Condições de Acesso, Residência Rural e Demanda de Transporte
+:PROPERTIES:
+:ID:                 UC-01.03
+:PACOTE:             01-gestao-academica-e-dados-discentes
+:ATOR_PRINCIPAL:     Aluno
+:ATORES_SECUNDARIOS: Responsável pelo aluno, Familiares, Funcionário da Secretaria, Coordenador Geral
+:PRIORIDADE:         deveria
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, Achado 3.1 (itens 20, 24, 30); item 9.3.1.1; Voto itens 26-29
+:STATUS:             proposto
+:END:
+- *Feature associada:* Mapeamento de Fatores Externos de Acesso e Transporte Escolar.
+- *Referência ao Acórdão:*
+  Baseado no *Achado 3.1 (itens 20, 24 e 30)* do Acórdão nº 986/2024 – TCU –
+  Plenário, que identificou que 94% das instituições relataram ausência de
+  transporte público para estudantes residentes em áreas rurais, impactando a
+  permanência e o êxito escolar, bem como no *item 9.3.1.1* (redução de
+  desigualdades de grupos vulneráveis).
+- *Descrição:* Registra zona de residência (urbana/rural), distância até o campus,
+  meio de deslocamento utilizado e eventuais barreiras de acesso (transporte,
+  alimentação, conectividade).
+- *Pré-condições:* Estudante com matrícula ativa ou em ingresso.
+- *Fluxo Principal:*
+  1. O *Aluno*, *Responsável pelo aluno* ou *Familiares* (apoiando o preenchimento)
+     informam endereço completo, zona (urbana ou rural) e condições de transporte.
+  2. Caso resida em área rural ou indique dificuldade de deslocamento, o sistema
+     registra a demanda de transporte escolar e alimentação.
+  3. O *Funcionário da Secretaria* confere o comprovante de residência quando
+     necessário para programas de auxílio.
+  4. O *Coordenador Geral* visualiza o mapa de demandas externas para subsidiar
+     parcerias com estados/municípios (conforme *item 29 do Voto* sobre uso de
+     veículos escolares) e priorização de assistência estudantil.
+- *Pós-condições:* Fatores externos de vulnerabilidade de acesso vinculados ao
+  perfil do estudante para análise de risco e planejamento de intervenções.
+
+** UC-01.04 Registrar Movimentação Acadêmica e Motivo Padronizado de Evasão
+:PROPERTIES:
+:ID:                 UC-01.04
+:PACOTE:             01-gestao-academica-e-dados-discentes
+:ATOR_PRINCIPAL:     Funcionário da Secretaria
+:ATORES_SECUNDARIOS: Diretor Acadêmico, Aluno, Responsável pelo aluno, Coordenador de Curso
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, Achado 3.7 (itens 94, 96); item 9.3.3; Nota Informativa 138/2015 (item 14)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Registro Estruturado de Causas de Evasão e Desligamento.
+- *Referência ao Acórdão:*
+  Atende ao *Achado 3.7 (item 96)* e ao *item 9.3.3* do Acórdão nº 986/2024 – TCU –
+  Plenário, que apontam a carência nos sistemas acadêmicos de *"registro das causas
+  de evasão"* e de informações ágeis sobre trajetória (frequência, retenção e
+  evasão). Alinha-se também ao conceito de estudante evadido da Portaria-Setec
+  146/2021 (item 14 do Relatório) e às categorias de causas (individuais, internas
+  e externas) da Figura 2 do Relatório.
+- *Descrição:* Padroniza o registro de trancamento, transferência, abandono ou
+  desligamento com classificação obrigatória da causa declarada ou identificada.
+- *Pré-condições:* Taxonomia de causas de evasão (fatores individuais, internos à
+  instituição e externos à instituição) cadastrada no sistema.
+- *Fluxo Principal:*
+  1. Ao processar solicitação de desligamento/transferência ou identificar abandono
+     por decurso de prazo, o *Funcionário da Secretaria* seleciona o tipo de
+     movimentação acadêmica.
+  2. O sistema exige a seleção de pelo menos uma causa principal e permite causas
+     secundárias, além de registro de entrevista de saída com o *Aluno* ou
+     *Responsável pelo aluno*.
+  3. O *Coordenador de Curso* pode complementar o registro com parecer pedagógico.
+  4. O *Diretor Acadêmico* revisa e homologa a movimentação acadêmica.
+  5. O sistema atualiza imediatamente os indicadores de evasão por ciclo, retenção
+     e conclusão do curso.
+- *Pós-condições:* Desligamento formalizado com causa rastreável para o
+  ranqueamento quantitativo e qualitativo de fatores de evasão.
+
+** UC-01.05 Validar e Exportar Dados Anuais para a Plataforma Nilo Peçanha (PNP)
+:PROPERTIES:
+:ID:                 UC-01.05
+:PACOTE:             01-gestao-academica-e-dados-discentes
+:ATOR_PRINCIPAL:     Diretor Acadêmico
+:ATORES_SECUNDARIOS: Funcionário da Secretaria, Diretor de Escola
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, itens 9.2 e 9.3.4; Achado 3.8 (itens 103-122)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Validador de Completude e Exportador Oficial para a PNP.
+- *Referência ao Acórdão:*
+  Atende diretamente aos *itens 9.2 e 9.3.4* e ao *Achado 3.8 (itens 119-122)* do
+  Acórdão nº 986/2024 – TCU – Plenário, assegurando que a instituição envie
+  anualmente à PNP dados completos e validados de cor/raça, renda familiar per
+  capita, estudantes com deficiência e estudantes quilombolas, reduzindo a
+  subnotificação (< 10% de não declaração).
+- *Descrição:* Executa verificações automáticas de consistência e completude na
+  base discente e gera o pacote de exportação no padrão da Plataforma Nilo Peçanha.
+- *Pré-condições:* Encerramento ou consolidação do ciclo de coleta anual.
+- *Fluxo Principal:*
+  1. O *Diretor Acadêmico* aciona a rotina de pré-validação dos dados para a PNP.
+  2. O sistema verifica campos obrigatórios (cor/raça, renda per capita,
+     deficiência/TGD/altas habilidades, quilombola, situação de matrícula) e
+     calcula a taxa de "não declarada" por curso e campus.
+  3. Caso existam inconsistências ou taxa de não declaração superior ao limiar
+     configurado (ex.: 10%), o sistema gera relatório de pendências para ação do
+     *Funcionário da Secretaria*.
+  4. Após saneamento, o *Diretor Acadêmico* aprova a geração do arquivo/envio e
+     submete relatório resumido de conformidade ao *Diretor de Escola*.
+- *Pós-condições:* Dados validados e prontos para disseminação oficial na PNP, com
+  trilha de auditoria do envio.

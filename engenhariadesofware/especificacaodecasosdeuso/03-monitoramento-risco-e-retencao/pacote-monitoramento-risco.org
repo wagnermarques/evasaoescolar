@@ -1,0 +1,137 @@
+#+TITLE: Pacote 03 — Monitoramento de Risco e Retenção
+#+AUTHOR: GEPIS
+#+LANGUAGE: pt_BR
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:t
+
+* Visão Geral do Pacote
+Este pacote implementa as /features/ de acesso ágil às informações de
+desempenho e trajetória discente em múltiplos níveis de agregação, identificação
+de perfis propensos à retenção/evasão e emissão de alertas preventivos. Atende
+diretamente ao *item 9.3.3* e ao *Achado 3.7* do *Acórdão nº 986/2024 – TCU –
+Plenário* (TC 014.924/2023-4), bem como às diretrizes da *Seção 4.1 (Sissa)* e
+aos recortes prioritários do *item 9.3.1*.
+
+* Casos de Uso
+
+** UC-03.01 Consultar Painéis de Trajetória e Desempenho em Múltiplos Níveis de Agregação
+:PROPERTIES:
+:ID:                 UC-03.01
+:PACOTE:             03-monitoramento-risco-e-retencao
+:ATOR_PRINCIPAL:     Coordenador Geral
+:ATORES_SECUNDARIOS: Diretor de Escola, Diretor Acadêmico, Coordenador de Curso
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.3.3; item 9.3.1.1; item 9.3.1.2; Achado 3.7 (itens 88-96, 100-101)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Painel Analítico Multi-Agregação (Instituição, Nível, Curso, Disciplina e Aluno).
+- *Referência ao Acórdão:*
+  Atende integralmente ao *item 9.3.3* e ao *Achado 3.7 (itens 90, 95, 96 e 101)*
+  do Acórdão nº 986/2024 – TCU – Plenário, que recomenda *"o aperfeiçoamento dos
+  sistemas de gestão acadêmica, contemplando o acesso ágil às informações sobre
+  desempenho e de trajetória (frequência, retenção e evasão) de estudantes e a
+  apresentação de dados e indicadores em diferentes níveis de agregação (geral da
+  instituição, por nível de ensino, por tipo de curso, por curso, disciplina etc.),
+  de modo a garantir a geração de informações estratégicas para o monitoramento
+  contínuo da retenção e evasão dos estudantes"*, eliminando a necessidade de
+  extração manual para planilhas/BI ou acionamento da equipe de TI. Também
+  permite filtros específicos para cursos de licenciatura (*item 9.3.1.2*) e
+  grupos vulneráveis (*item 9.3.1.1*).
+- *Descrição:* Disponibiliza painéis interativos nativos com atualização contínua
+  e /drill-down/ desde a visão consolidada da escola até o histórico individual do
+  estudante.
+- *Pré-condições:* Dados de matrícula, frequência, avaliações e movimentações
+  acadêmicas integrados na base do sistema.
+- *Fluxo Principal:*
+  1. O *Diretor de Escola*, *Coordenador Geral*, *Diretor Acadêmico* ou
+     *Coordenador de Curso* acessa o painel analítico de permanência e êxito.
+  2. O sistema exibe, de imediato, os indicadores consolidados da instituição:
+     índice de evasão por ciclo, taxa de retenção, índice de eficiência acadêmica
+     (taxa de conclusão) e distribuição de risco atual.
+  3. O usuário aplica filtros dinâmicos por nível de ensino (técnico, graduação,
+     qualificação), tipo de curso (destacando *licenciaturas*), curso específico,
+     disciplina, período letivo e recortes socioeconômicos (cor/raça, renda per
+     capita, deficiência, quilombola, área rural).
+  4. Ao selecionar uma disciplina ou turma crítica, o sistema lista os estudantes
+     com maior retenção ou queda de frequência/desempenho, sem necessidade de
+     consultas manuais estudante por estudante.
+  5. O usuário pode exportar visões gerenciais padronizadas em formato aberto ou
+     relatório.
+- *Pós-condições:* Gestores obtêm informações ágeis e estratégicas para tomada de
+  decisão preventiva, sem dependência da equipe de TI.
+
+** UC-03.02 Calcular Indicador de Risco de Evasão e Emitir Alertas Preventivos
+:PROPERTIES:
+:ID:                 UC-03.02
+:PACOTE:             03-monitoramento-risco-e-retencao
+:ATOR_PRINCIPAL:     Coordenador de Curso
+:ATORES_SECUNDARIOS: Coordenador Geral, Professor, Aluno, Responsável pelo aluno, Familiares
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, Achado 3.7 (item 96); Seção 4.1 (itens 133-137 - Sissa); item 9.3.1.1; item 9.3.1.2
+:STATUS:             proposto
+:END:
+- *Feature associada:* Motor de Risco Individualizado e Sistema de Alertas Preventivos.
+- *Referência ao Acórdão:*
+  Atende ao *Achado 3.7 (item 96)* (identificação de perfis de estudantes
+  propensos à retenção e à evasão) e incorpora as boas práticas descritas na
+  *Seção 4.1 (itens 133-137)* do Acórdão nº 986/2024 – TCU – Plenário sobre o
+  sistema preditivo Sissa (acompanhamento desde o ingresso, combinando variáveis
+  socioeconômicas iniciais e características acadêmicas ao longo do curso para
+  indicar individualmente os fatores de risco e viabilizar atuação preventiva).
+- *Descrição:* Calcula periodicamente o escore de risco de evasão/retenção de cada
+  estudante com explicabilidade dos fatores contribuintes e dispara alertas
+  direcionados conforme o nível de criticidade.
+- *Pré-condições:* Regras e pesos do motor de risco configurados e dados de
+  frequência/notas e perfil discente atualizados.
+- *Fluxo Principal:*
+  1. O motor de risco processa os dados desde o ingresso (perfil socioeconômico,
+     defasagem inicial, distância/transporte) e os dados contínuos de trajetória
+     (frequência recente, faltas consecutivas, notas baixas, reprovações em
+     disciplinas-chave).
+  2. O sistema classifica cada estudante em faixas de risco (baixo, médio, alto,
+     crítico) e lista os principais fatores que explicam a pontuação individual.
+  3. Quando um estudante atinge risco médio, alto ou crítico, o sistema gera
+     alerta no painel do *Coordenador de Curso*, do *Coordenador Geral* e do
+     *Professor* da turma/disciplina envolvida.
+  4. Para situações configuradas como risco crítico ou faltas consecutivas, o
+     sistema envia notificação preventiva ao *Aluno*, ao *Responsável pelo aluno*
+     e, quando autorizado, aos *Familiares* cadastrados, convidando para contato
+     ou acolhimento.
+- *Fluxos Alternativos:*
+  - *A1 — Sinalização de dados desatualizados:* Caso o risco não possa ser
+    calculado com precisão por atraso de lançamento docente, o sistema exibe aviso
+    de baixa confiabilidade e notifica o *Diretor de Serviços* (ver UC-02.02).
+- *Pós-condições:* Alunos em risco identificados precocemente com fatores claros,
+  habilitando o registro de intervenções no Pacote 05.
+
+** UC-03.03 Consultar Trajetória, Frequência e Alertas Individuais do Estudante
+:PROPERTIES:
+:ID:                 UC-03.03
+:PACOTE:             03-monitoramento-risco-e-retencao
+:ATOR_PRINCIPAL:     Aluno
+:ATORES_SECUNDARIOS: Responsável pelo aluno, Familiares
+:PRIORIDADE:         deveria
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.3.3; Achado 3.7 (item 88); Seção 4.1 (item 134)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Portal de Transparência Acadêmica para Estudante e Responsáveis.
+- *Referência ao Acórdão:*
+  Apoia o *item 9.3.3* e o *Achado 3.7* do Acórdão nº 986/2024 – TCU – Plenário
+  ao estender a agilidade de acesso às informações de frequência, desempenho e
+  situação acadêmica ao próprio estudante e a seus responsáveis, fortalecendo a
+  atuação preventiva prevista na *Seção 4.1 (item 134)*.
+- *Descrição:* Permite ao estudante e a seu responsável acompanhar em tempo real
+  a frequência por disciplina, notas, limite de faltas e alertas de atenção.
+- *Pré-condições:* Autenticação válida do usuário e vínculo ativo com a matrícula.
+- *Fluxo Principal:*
+  1. O *Aluno* ou o *Responsável pelo aluno* acessa o portal com suas credenciais.
+  2. O sistema apresenta o resumo de frequência por disciplina, notas lançadas,
+     situação em relação ao limite mínimo de aprovação e eventuais alertas de
+     atenção emitidos pela coordenação.
+  3. Caso existam encaminhamentos ou convites para atendimento/reforço, o usuário
+     visualiza datas, locais e orientações, podendo confirmar ciência ou solicitar
+     atendimento.
+  4. Informações de apoio geral ou eventos de integração escolar podem ser
+     compartilhadas com os *Familiares* vinculados.
+- *Pós-condições:* Estudante e responsáveis cientes da trajetória acadêmica e dos
+  canais de apoio disponíveis na escola.

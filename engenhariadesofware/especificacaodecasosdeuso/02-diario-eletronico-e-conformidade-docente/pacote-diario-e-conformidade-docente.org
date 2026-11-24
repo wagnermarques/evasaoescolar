@@ -1,0 +1,134 @@
+#+TITLE: Pacote 02 — Diário Eletrônico e Conformidade Docente
+#+AUTHOR: GEPIS
+#+LANGUAGE: pt_BR
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:t
+
+* Visão Geral do Pacote
+Este pacote trata do registro tempestivo de frequência e avaliações discentes e
+da gestão burocrática e de conformidade dos docentes, respondendo diretamente às
+falhas identificadas no *Achado 3.7 (itens 91, 94, 98 e 99)* do *Acórdão nº
+986/2024 – TCU – Plenário* (TC 014.924/2023-4), segundo as quais o atraso ou a
+ausência de lançamento de frequência e notas reduz a confiabilidade dos dados de
+monitoramento da retenção e evasão.
+
+* Casos de Uso
+
+** UC-02.01 Registrar Frequência e Avaliações Tempestivamente no Período Letivo
+:PROPERTIES:
+:ID:                 UC-02.01
+:PACOTE:             02-diario-eletronico-e-conformidade-docente
+:ATOR_PRINCIPAL:     Professor
+:ATORES_SECUNDARIOS: Aluno, Responsável pelo aluno, Coordenador de Curso
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, item 9.3.3; Achado 3.7 (itens 91, 94, 98)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Diário de Classe Ágil com Validação de Prazo Letivo.
+- *Referência ao Acórdão:*
+  Atende ao *item 9.3.3* e ao *Achado 3.7 (itens 91, 94 e 98)* do Acórdão nº
+  986/2024 – TCU – Plenário, que constatou ausência de lançamento de avaliações e
+  frequência no sistema acadêmico durante o período em que as aulas ocorrem (com
+  lançamentos postergados para o fim do módulo, semestre ou ano), comprometendo a
+  confiabilidade do monitoramento contínuo da evasão.
+- *Descrição:* Permite ao professor lançar presenças/faltas e notas de avaliações
+  de forma rápida (em até 2 minutos por turma) dentro dos prazos do calendário
+  acadêmico, alimentando imediatamente os indicadores de risco.
+- *Pré-condições:* Turma alocada ao professor e calendário letivo vigente
+  configurado.
+- *Fluxo Principal:*
+  1. O *Professor* acessa a turma e seleciona a data da aula ou a avaliação prevista.
+  2. O sistema exibe a lista de estudantes matriculados com atalhos para marcação
+     em lote e sinaliza visualmente alunos com faltas consecutivas recentes.
+  3. O *Professor* registra as presenças/faltas ou notas e confirma o salvamento.
+  4. O sistema atualiza em tempo real o percentual de frequência e a situação
+     parcial do *Aluno*, disponibilizando a consulta imediata para o próprio
+     *Aluno*, para o *Responsável pelo aluno* e para o *Coordenador de Curso*.
+  5. Caso um aluno atinja limiar de faltas consecutivas ou queda brusca de nota, o
+     motor de risco é acionado automaticamente (ver UC-03.02).
+- *Fluxos Alternativos:*
+  - *A1 — Sinalização pedagógica rápida:* Durante a chamada, o *Professor* pode
+    marcar uma observação breve de alerta (ex.: desmotivação, dificuldade de
+    aprendizagem) para ciência do *Coordenador de Curso*.
+  - *A2 — Retificação após prazo:* Lançamentos ou alterações fora do prazo padrão
+    exigem justificativa registrada e aprovação do *Diretor de Serviços* ou
+    *Diretor Acadêmico*, conforme regra institucional.
+- *Pós-condições:* Dados de frequência e desempenho atualizados com carimbo de
+  data/hora para auditoria de tempestividade.
+
+** UC-02.02 Monitorar Prazos e Conformidade de Lançamentos Docentes
+:PROPERTIES:
+:ID:                 UC-02.02
+:PACOTE:             02-diario-eletronico-e-conformidade-docente
+:ATOR_PRINCIPAL:     Diretor de Serviços
+:ATORES_SECUNDARIOS: Professor, Diretor Acadêmico, Diretor de Escola
+:PRIORIDADE:         deve
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, Achado 3.7 (itens 91, 94, 98, 99); item 9.3.3
+:STATUS:             proposto
+:END:
+- *Feature associada:* Painel de Conformidade de Diários e Gestão Burocrática Docente.
+- *Referência ao Acórdão:*
+  Atende diretamente ao *Achado 3.7 (itens 98 e 99)* do Acórdão nº 986/2024 – TCU –
+  Plenário, que destaca que *"os docentes que atrasam injustificadamente o
+  lançamento de frequência e avaliação dos estudantes podem incorrer na violação
+  de deveres funcionais previstos tanto na Lei 8.112/1990, quanto nas normas
+  internas das instituições de ensino"*.
+- *Descrição:* Fornece ao Diretor de Serviços controle centralizado sobre o
+  cumprimento dos prazos de lançamento de frequência e notas pelos professores,
+  com alertas escalonados, registro de justificativas e relatórios de conformidade.
+- *Pré-condições:* Regras de prazo máximo de lançamento (ex.: frequência em até X
+  dias após a aula; notas em até Y dias após a avaliação) configuradas no sistema.
+- *Fluxo Principal:*
+  1. O sistema monitora continuamente as aulas ministradas e avaliações previstas
+     sem registro correspondente no diário.
+  2. Ao detectar pendência próxima do vencimento, o sistema envia lembrete
+     automático ao *Professor*.
+  3. Persistindo o atraso após o prazo limite, o sistema destaca a pendência no
+     painel do *Diretor de Serviços*, classificando por tempo de atraso e impacto
+     em alunos/turmas.
+  4. O *Diretor de Serviços* notifica formalmente o *Professor* pelo sistema,
+     solicitando regularização ou justificativa formal.
+  5. O *Professor* regulariza o lançamento ou registra justificativa (ex.: licença
+     médica, problema técnico), que é analisada e deferida/indeferida pelo
+     *Diretor de Serviços*.
+  6. O *Diretor de Serviços* gera relatório periódico de conformidade docente para
+     ciência do *Diretor Acadêmico* e do *Diretor de Escola*, subsidiando eventuais
+     providências administrativas.
+- *Pós-condições:* Histórico de pontualidade/atrasos de lançamentos documentado,
+  assegurando a confiabilidade da base acadêmica para prevenção à evasão.
+
+** UC-02.03 Gerenciar Alocação Burocrática de Docentes em Ações de Permanência
+:PROPERTIES:
+:ID:                 UC-02.03
+:PACOTE:             02-diario-eletronico-e-conformidade-docente
+:ATOR_PRINCIPAL:     Diretor de Serviços
+:ATORES_SECUNDARIOS: Professor, Coordenador Geral, Coordenador de Curso, Diretor de Escola
+:PRIORIDADE:         deveria
+:ACORDAO_REF:        Acórdão 986/2024-TCU-Plenário, Achado 3.1 (item 29), Achado 3.5 (item 75), Voto item 9 (Acórdão 506/2013)
+:STATUS:             proposto
+:END:
+- *Feature associada:* Controle de Carga Horária Docente para Reforço, Tutoria e Comissões.
+- *Referência ao Acórdão:*
+  Relaciona-se ao *Achado 3.1 (item 29)* (disponibilidade de pessoal), ao *Achado
+  3.5 (item 75)* (análise de disponibilidade de recursos e pessoal para garantir
+  exequibilidade das ações) e ao *item 9 do Voto* (que relembra o Acórdão
+  506/2013-TCU-Plenário quanto ao fomento a programas de reforço escolar e
+  tutoria/monitoria).
+- *Descrição:* Controla formalmente a designação e a carga horária dos professores
+  alocados em atividades de reforço escolar, orientação/tutoria, atendimento
+  extraclasse e comissões internas de permanência e êxito.
+- *Pré-condições:* Plano de ações de permanência aprovado e professores ativos no
+  quadro da escola.
+- *Fluxo Principal:*
+  1. O *Coordenador Geral* ou *Coordenador de Curso* solicita alocação de horas
+     docentes para ações previstas no Plano Estratégico (reforço, tutoria,
+     comissão interna).
+  2. O *Diretor de Serviços* verifica a disponibilidade de carga horária do
+     *Professor*, registra a portaria/designação interna e homologa a alocação
+     burocrática.
+  3. O *Professor* visualiza em sua agenda funcional as horas destinadas às ações
+     de permanência e registra a execução básica das sessões.
+  4. O *Diretor de Serviços* consolida o balanço de horas docentes dedicadas ao
+     combate à evasão para o *Diretor de Escola*.
+- *Pós-condições:* Alocação docente formalizada e rastreável, evitando sobrecarga
+  e garantindo viabilidade prática das intervenções pedagógicas.

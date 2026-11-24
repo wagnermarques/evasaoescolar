@@ -1,0 +1,63 @@
+#+TITLE: Especificação de Casos de Uso — Sistema de Acompanhamento da Evasão Escolar
+#+AUTHOR: GEPIS
+#+LANGUAGE: pt_BR
+#+STARTUP: overview
+#+OPTIONS: toc:2 num:t
+
+* Visão Geral
+Esta especificação de casos de uso define as /features/ e interações necessárias
+para atender integralmente às determinações, recomendações e achados do
+*Acórdão nº 986/2024 – TCU – Plenário* (Processo TC 014.924/2023-4, Relator
+Ministro Antonio Anastasia, Sessão de 22/05/2024), que avaliou as ações de
+enfrentamento à evasão escolar na Rede Federal de Educação Profissional,
+Científica e Tecnológica (EPCT).
+
+Os arquivos estão organizados em pastas correspondentes aos *pacotes de software*
+do sistema, utilizando o formato Org-mode (=.org=) para facilitar a navegação,
+rastreabilidade e exportação.
+
+* Atores Considerados
+| Ator                      | Descrição do Papel no Sistema                                                                                       |
+|---------------------------+---------------------------------------------------------------------------------------------------------------------|
+| *Diretor de Escola*       | Dirigente máximo da unidade de ensino; aprova metas, o Plano Estratégico de Permanência e Êxito e acompanha indicadores gerais. |
+| *Coordenador Geral*       | Coordena transversalmente a estratégia de permanência e êxito, a comissão interna, o ranqueamento de causas e o monitoramento global. |
+| *Coordenador de Curso*    | Gerencia o curso (técnico, graduação ou licenciatura), acompanha metas de conclusão, risco por turma/disciplina e ações pedagógicas. |
+| *Professor*               | Registra frequência e avaliações tempestivamente, sinaliza riscos em sala, participa do diagnóstico qualitativo e executa ações pedagógicas. |
+| *Aluno*                   | Atualiza dados cadastrais/socioeconômicos, consulta frequência/desempenho, solicita assistência estudantil e participa de diagnósticos/tutoria. |
+| *Responsável pelo aluno*  | Atualiza/valida dados socioeconômicos (quando aplicável), acompanha frequência, alertas de risco e participa de intervenções. |
+| *Familiares*              | Recebem comunicações de engajamento, participam de ações de apoio e contribuem com informações de contexto externo ao ambiente escolar. |
+| *Funcionário da Secretaria* | Operacionaliza matrículas, coleta/atualiza dados socioeconômicos e censitários, registra motivos de evasão e prepara dados para a PNP. |
+| *Diretor Acadêmico*       | Diretor da secretaria escolar; valida completude e qualidade dos dados (PNP/Censo), gerencia calendário, homologa desligamentos e emite relatórios acadêmicos. |
+| *Diretor de Serviços*     | Responsável pela parte burocrática dos professores; monitora prazos de lançamento de frequência/notas, apura atrasos e gerencia alocação docente. |
+
+* Mapa dos Pacotes de Software
+| Pasta / Pacote                                        | Arquivo                                                                                                    | Escopo Principal                                                                 |
+|-------------------------------------------------------+------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------|
+| =01-gestao-academica-e-dados-discentes/=              | [[file:01-gestao-academica-e-dados-discentes/pacote-gestao-academica.org][pacote-gestao-academica.org]]        | Coleta socioeconômica (cor/raça, renda, PcD, quilombolas), motivos de evasão e exportação PNP. |
+| =02-diario-eletronico-e-conformidade-docente/=        | [[file:02-diario-eletronico-e-conformidade-docente/pacote-diario-e-conformidade-docente.org][pacote-diario-e-conformidade-docente.org]] | Lançamento tempestivo de frequência/notas, controle de prazos pelo Diretor de Serviços e alocação docente. |
+| =03-monitoramento-risco-e-retencao/=                  | [[file:03-monitoramento-risco-e-retencao/pacote-monitoramento-risco.org][pacote-monitoramento-risco.org]]     | Painéis multi-agregação, cálculo de risco preditivo, alertas preventivos e foco em licenciaturas/vulneráveis. |
+| =04-planejamento-estrategico-e-priorizacao/=          | [[file:04-planejamento-estrategico-e-priorizacao/pacote-planejamento-estrategico.org][pacote-planejamento-estrategico.org]] | Plano Estratégico (Modelo Lógico/PDI), metas PNE (90%), diagnóstico, ranqueamento de causas e priorização. |
+| =05-intervencoes-e-assistencia-estudantil/=           | [[file:05-intervencoes-e-assistencia-estudantil/pacote-intervencoes-e-assistencia.org][pacote-intervencoes-e-assistencia.org]] | Execução de intervenções, tutoria/reforço, gestão de auxílios (PNAES/transporte) e engajamento familiar. |
+| =06-avaliacao-governanca-e-relatorios/=               | [[file:06-avaliacao-governanca-e-relatorios/pacote-avaliacao-e-governanca.org][pacote-avaliacao-e-governanca.org]]  | Avaliação periódica anual do plano, reformulação, prestação de contas à Comissão Permanente e pesquisa. |
+
+* Matriz de Rastreabilidade: Acórdão nº 986/2024 – TCU – Plenário × Casos de Uso
+| Item / Achado do Acórdão 986/2024 – TCU – Plenário                                     | Casos de Uso Correspondentes                                  |
+|----------------------------------------------------------------------------------------+---------------------------------------------------------------|
+| *Item 9.1.1 / Achado 3.2*: Fixação de metas graduais de conclusão (ref. PNE 11.11 e 12.3 — 90%) | UC-04.01, UC-04.02, UC-06.01                                  |
+| *Item 9.1.2 / Achado 3.4*: Atualização periódica do plano, diagnóstico e ações (vigência do PDI) | UC-04.01, UC-04.03, UC-06.02                                  |
+| *Item 9.1.3 / Achado 3.6*: Monitoramento e avaliação periódica (mín. anual) das ações do plano | UC-06.01, UC-06.02                                            |
+| *Item 9.2 / Achado 3.8*: Coleta, validação e disseminação na PNP de dados de PcD e quilombolas | UC-01.02, UC-01.05                                            |
+| *Item 9.3.1.1 / Achado 3.4*: Atenção especial a grupos vulneráveis socioeconomicamente         | UC-01.01, UC-01.02, UC-01.03, UC-03.02, UC-05.01, UC-05.03    |
+| *Item 9.3.1.2 / Achado 3.4*: Atenção especial a estudantes em cursos de licenciatura           | UC-03.01, UC-03.02, UC-04.02, UC-05.01                        |
+| *Item 9.3.2 / Achado 3.5*: Ranqueamento de causas e priorização de ações exequíveis            | UC-04.03, UC-04.04                                            |
+| *Item 9.3.3 / Achado 3.7*: Acesso ágil a trajetória/desempenho em múltiplos níveis de agregação | UC-02.01, UC-02.02, UC-03.01, UC-03.02, UC-03.03              |
+| *Achado 3.7 (itens 91, 98, 99)*: Atraso/ausência no lançamento de frequência e notas docentes  | UC-02.01, UC-02.02                                            |
+| *Item 9.3.4 / Achado 3.8*: Coleta de cor/raça e renda per capita (ingressantes e em curso) p/ PNP | UC-01.01, UC-01.05                                            |
+| *Item 9.4 / Achado 3.3*: Articulação com Comissão Permanente (Portaria Setec/MEC 8/2019) e boas práticas | UC-06.03                                                      |
+| *Achados 3.1 e 3.9 / Seção 4.1*: Condições de permanência (transporte, PNAES) e predição (Sissa) | UC-01.03, UC-03.02, UC-05.03, UC-06.04                        |
+
+* Convenções Org-mode Utilizadas
+- Cada Caso de Uso é um /heading/ de nível 2 (=** UC-XX.YY Título=) contendo um bloco
+  =:PROPERTIES:= com =ID=, =PACOTE=, =ATOR_PRINCIPAL=, =ATORES_SECUNDARIOS=,
+  =PRIORIDADE=, =ACORDAO_REF= e =STATUS=.
+- Permite filtragem direta no Emacs via =org-sparse-tree= (=C-c /=) ou =org-tags-view=.
