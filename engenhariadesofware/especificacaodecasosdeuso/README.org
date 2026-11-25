@@ -30,6 +30,12 @@ rastreabilidade e exportação.
 | *Diretor Acadêmico*       | Diretor da secretaria escolar; valida completude e qualidade dos dados (PNP/Censo), gerencia calendário, homologa desligamentos e emite relatórios acadêmicos. |
 | *Diretor de Serviços*     | Responsável pela parte burocrática dos professores; monitora prazos de lançamento de frequência/notas, apura atrasos e gerencia alocação docente. |
 
+* Diagrama Geral de Casos de Uso (PlantUML)
+#+CAPTION: Diagrama Geral de Casos de Uso — Enfrentamento à Evasão Escolar (Acórdão nº 986/2024 – TCU – Plenário)
+[[file:diagramas/diagrama-geral-casos-de-uso.svg]]
+
+Fonte PlantUML: [[file:diagramas/diagrama-geral-casos-de-uso.puml][diagrama-geral-casos-de-uso.puml]]
+
 * Mapa dos Pacotes de Software
 | Pasta / Pacote                                        | Arquivo                                                                                                    | Escopo Principal                                                                 |
 |-------------------------------------------------------+------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------|

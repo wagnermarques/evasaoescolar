@@ -1,0 +1,39 @@
+@startuml
+title Pacote 03 — Monitoramento de Risco e Retenção\n(Acórdão nº 986/2024 – TCU – Plenário, itens 9.3.1, 9.3.3 e Seção 4.1)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Coordenador Geral" as CoordGeral
+actor "Coordenador de Curso" as CoordCurso
+actor "Diretor de Escola" as DirEscola
+actor "Diretor Acadêmico" as DirAcad
+actor "Professor" as Prof
+actor "Aluno" as Aluno
+actor "Responsável pelo aluno" as Resp
+actor "Familiares" as Fam
+
+rectangle "03. Monitoramento de Risco e Retenção" {
+  usecase "UC-03.01 Consultar Painéis de Trajetória\nem Múltiplos Níveis de Agregação" as UC0301
+  usecase "UC-03.02 Calcular Indicador de Risco\ne Emitir Alertas Preventivos" as UC0302
+  usecase "UC-03.03 Consultar Trajetória, Frequência\ne Alertas Individuais" as UC0303
+}
+
+CoordGeral --> UC0301
+CoordGeral --> UC0302
+
+CoordCurso --> UC0301
+CoordCurso --> UC0302
+
+DirEscola --> UC0301
+DirAcad --> UC0301
+Prof --> UC0302
+
+Aluno --> UC0302
+Aluno --> UC0303
+
+Resp --> UC0302
+Resp --> UC0303
+
+Fam --> UC0302
+Fam --> UC0303
+@enduml

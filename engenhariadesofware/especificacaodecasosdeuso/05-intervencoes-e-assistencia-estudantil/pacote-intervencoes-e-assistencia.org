@@ -12,6 +12,12 @@ garantindo atenção prioritária a grupos vulneráveis socioeconomicamente e cu
 de licenciatura, conforme *Acórdão nº 986/2024 – TCU – Plenário* (itens
 9.3.1.1, 9.3.1.2 e Achados 3.1, 3.6 e 3.9).
 
+* Diagrama de Casos de Uso do Pacote (PlantUML)
+#+CAPTION: Pacote 05 — Intervenções e Assistência Estudantil
+[[file:../diagramas/pacote-05-intervencoes-assistencia.svg]]
+
+Fonte PlantUML: [[file:../diagramas/pacote-05-intervencoes-assistencia.puml][pacote-05-intervencoes-assistencia.puml]]
+
 * Casos de Uso
 
 ** UC-05.01 Registrar e Acompanhar Intervenções Individuais e Coletivas

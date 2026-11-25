@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+<head>
+<!-- 2026-11-25 qua 16:31 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Especificação de Casos de Uso — Sistema de Acompanhamento da Evasão Escolar</title>
+<meta name="author" content="GEPIS" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --primary: #4f46e5; --bg: #ffffff; --fg: #1f2937; --muted: #6b7280; --border: #e5e7eb; --code-bg: #f3f4f6; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: var(--fg); background: var(--bg); max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1, h2, h3, h4 { color: #111827; margin-top: 1.75rem; }
+  h1.title { border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-top: 0; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: var(--code-bg); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  img, object, svg { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+  .figure { text-align: center; margin: 1.5rem 0; }
+  #table-of-contents { background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  #table-of-contents h2 { margin-top: 0; font-size: 1.1rem; }
+  .topnav { background: #f3f4f6; padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.92rem; }
+  #postamble { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div class="topnav"><a href="/evasaoescolar/docs/index.html">Documentação (Início)</a> | <a href="/evasaoescolar/docs/especificacaodecasosdeuso/README.html">Casos de Uso</a> | <a href="/evasaoescolar/docs/especificacaoderequisitos/README.html">Requisitos</a> | <a href="/evasaoescolar/">Aplicação</a></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Especificação de Casos de Uso — Sistema de Acompanhamento da Evasão Escolar</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org65c03e4">1. Visão Geral</a></li>
+<li><a href="#orgfc3c981">2. Atores Considerados</a></li>
+<li><a href="#orgff96f42">3. Diagrama Geral de Casos de Uso (PlantUML)</a></li>
+<li><a href="#org1a0ecf5">4. Mapa dos Pacotes de Software</a></li>
+<li><a href="#org385360d">5. Matriz de Rastreabilidade: Acórdão nº 986/2024 – TCU – Plenário × Casos de Uso</a></li>
+<li><a href="#org1a8cd5b">6. Convenções Org-mode Utilizadas</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org65c03e4" class="outline-2">
+<h2 id="org65c03e4"><span class="section-number-2">1.</span> Visão Geral</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Esta especificação de casos de uso define as <i>features</i> e interações necessárias
+para atender integralmente às determinações, recomendações e achados do
+<b>Acórdão nº 986/2024 – TCU – Plenário</b> (Processo TC 014.924/2023-4, Relator
+Ministro Antonio Anastasia, Sessão de 22/05/2024), que avaliou as ações de
+enfrentamento à evasão escolar na Rede Federal de Educação Profissional,
+Científica e Tecnológica (EPCT).
+</p>
+
+<p>
+Os arquivos estão organizados em pastas correspondentes aos <b>pacotes de software</b>
+do sistema, utilizando o formato Org-mode (<code>.org</code>) para facilitar a navegação,
+rastreabilidade e exportação.
+</p>
+</div>
+</div>
+<div id="outline-container-orgfc3c981" class="outline-2">
+<h2 id="orgfc3c981"><span class="section-number-2">2.</span> Atores Considerados</h2>
+<div class="outline-text-2" id="text-2">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Ator</th>
+<th scope="col" class="org-left">Descrição do Papel no Sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>Diretor de Escola</b></td>
+<td class="org-left">Dirigente máximo da unidade de ensino; aprova metas, o Plano Estratégico de Permanência e Êxito e acompanha indicadores gerais.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Coordenador Geral</b></td>
+<td class="org-left">Coordena transversalmente a estratégia de permanência e êxito, a comissão interna, o ranqueamento de causas e o monitoramento global.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Coordenador de Curso</b></td>
+<td class="org-left">Gerencia o curso (técnico, graduação ou licenciatura), acompanha metas de conclusão, risco por turma/disciplina e ações pedagógicas.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Professor</b></td>
+<td class="org-left">Registra frequência e avaliações tempestivamente, sinaliza riscos em sala, participa do diagnóstico qualitativo e executa ações pedagógicas.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Aluno</b></td>
+<td class="org-left">Atualiza dados cadastrais/socioeconômicos, consulta frequência/desempenho, solicita assistência estudantil e participa de diagnósticos/tutoria.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Responsável pelo aluno</b></td>
+<td class="org-left">Atualiza/valida dados socioeconômicos (quando aplicável), acompanha frequência, alertas de risco e participa de intervenções.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Familiares</b></td>
+<td class="org-left">Recebem comunicações de engajamento, participam de ações de apoio e contribuem com informações de contexto externo ao ambiente escolar.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Funcionário da Secretaria</b></td>
+<td class="org-left">Operacionaliza matrículas, coleta/atualiza dados socioeconômicos e censitários, registra motivos de evasão e prepara dados para a PNP.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Diretor Acadêmico</b></td>
+<td class="org-left">Diretor da secretaria escolar; valida completude e qualidade dos dados (PNP/Censo), gerencia calendário, homologa desligamentos e emite relatórios acadêmicos.</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Diretor de Serviços</b></td>
+<td class="org-left">Responsável pela parte burocrática dos professores; monitora prazos de lançamento de frequência/notas, apura atrasos e gerencia alocação docente.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-orgff96f42" class="outline-2">
+<h2 id="orgff96f42"><span class="section-number-2">3.</span> Diagrama Geral de Casos de Uso (PlantUML)</h2>
+<div class="outline-text-2" id="text-3">
+
+<figure id="org7a93510">
+<img src="diagramas/diagrama-geral-casos-de-uso.svg" alt="diagrama-geral-casos-de-uso.svg" class="org-svg">
+
+<figcaption><span class="figure-number">Figura 1: </span>Diagrama Geral de Casos de Uso — Enfrentamento à Evasão Escolar (Acórdão nº 986/2024 – TCU – Plenário)</figcaption>
+</figure>
+
+<p>
+Fonte PlantUML: <a href="diagramas/diagrama-geral-casos-de-uso.puml">diagrama-geral-casos-de-uso.puml</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org1a0ecf5" class="outline-2">
+<h2 id="org1a0ecf5"><span class="section-number-2">4.</span> Mapa dos Pacotes de Software</h2>
+<div class="outline-text-2" id="text-4">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Pasta / Pacote</th>
+<th scope="col" class="org-left">Arquivo</th>
+<th scope="col" class="org-left">Escopo Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>01-gestao-academica-e-dados-discentes/</code></td>
+<td class="org-left"><a href="01-gestao-academica-e-dados-discentes/pacote-gestao-academica.html">pacote-gestao-academica.org</a></td>
+<td class="org-left">Coleta socioeconômica (cor/raça, renda, PcD, quilombolas), motivos de evasão e exportação PNP.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>02-diario-eletronico-e-conformidade-docente/</code></td>
+<td class="org-left"><a href="02-diario-eletronico-e-conformidade-docente/pacote-diario-e-conformidade-docente.html">pacote-diario-e-conformidade-docente.org</a></td>
+<td class="org-left">Lançamento tempestivo de frequência/notas, controle de prazos pelo Diretor de Serviços e alocação docente.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>03-monitoramento-risco-e-retencao/</code></td>
+<td class="org-left"><a href="03-monitoramento-risco-e-retencao/pacote-monitoramento-risco.html">pacote-monitoramento-risco.org</a></td>
+<td class="org-left">Painéis multi-agregação, cálculo de risco preditivo, alertas preventivos e foco em licenciaturas/vulneráveis.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>04-planejamento-estrategico-e-priorizacao/</code></td>
+<td class="org-left"><a href="04-planejamento-estrategico-e-priorizacao/pacote-planejamento-estrategico.html">pacote-planejamento-estrategico.org</a></td>
+<td class="org-left">Plano Estratégico (Modelo Lógico/PDI), metas PNE (90%), diagnóstico, ranqueamento de causas e priorização.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>05-intervencoes-e-assistencia-estudantil/</code></td>
+<td class="org-left"><a href="05-intervencoes-e-assistencia-estudantil/pacote-intervencoes-e-assistencia.html">pacote-intervencoes-e-assistencia.org</a></td>
+<td class="org-left">Execução de intervenções, tutoria/reforço, gestão de auxílios (PNAES/transporte) e engajamento familiar.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>06-avaliacao-governanca-e-relatorios/</code></td>
+<td class="org-left"><a href="06-avaliacao-governanca-e-relatorios/pacote-avaliacao-e-governanca.html">pacote-avaliacao-e-governanca.org</a></td>
+<td class="org-left">Avaliação periódica anual do plano, reformulação, prestação de contas à Comissão Permanente e pesquisa.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org385360d" class="outline-2">
+<h2 id="org385360d"><span class="section-number-2">5.</span> Matriz de Rastreabilidade: Acórdão nº 986/2024 – TCU – Plenário × Casos de Uso</h2>
+<div class="outline-text-2" id="text-5">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Item / Achado do Acórdão 986/2024 – TCU – Plenário</th>
+<th scope="col" class="org-left">Casos de Uso Correspondentes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>Item 9.1.1 / Achado 3.2</b>: Fixação de metas graduais de conclusão (ref. PNE 11.11 e 12.3 — 90%)</td>
+<td class="org-left">UC-04.01, UC-04.02, UC-06.01</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.1.2 / Achado 3.4</b>: Atualização periódica do plano, diagnóstico e ações (vigência do PDI)</td>
+<td class="org-left">UC-04.01, UC-04.03, UC-06.02</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.1.3 / Achado 3.6</b>: Monitoramento e avaliação periódica (mín. anual) das ações do plano</td>
+<td class="org-left">UC-06.01, UC-06.02</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.2 / Achado 3.8</b>: Coleta, validação e disseminação na PNP de dados de PcD e quilombolas</td>
+<td class="org-left">UC-01.02, UC-01.05</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.3.1.1 / Achado 3.4</b>: Atenção especial a grupos vulneráveis socioeconomicamente</td>
+<td class="org-left">UC-01.01, UC-01.02, UC-01.03, UC-03.02, UC-05.01, UC-05.03</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.3.1.2 / Achado 3.4</b>: Atenção especial a estudantes em cursos de licenciatura</td>
+<td class="org-left">UC-03.01, UC-03.02, UC-04.02, UC-05.01</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.3.2 / Achado 3.5</b>: Ranqueamento de causas e priorização de ações exequíveis</td>
+<td class="org-left">UC-04.03, UC-04.04</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.3.3 / Achado 3.7</b>: Acesso ágil a trajetória/desempenho em múltiplos níveis de agregação</td>
+<td class="org-left">UC-02.01, UC-02.02, UC-03.01, UC-03.02, UC-03.03</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Achado 3.7 (itens 91, 98, 99)</b>: Atraso/ausência no lançamento de frequência e notas docentes</td>
+<td class="org-left">UC-02.01, UC-02.02</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.3.4 / Achado 3.8</b>: Coleta de cor/raça e renda per capita (ingressantes e em curso) p/ PNP</td>
+<td class="org-left">UC-01.01, UC-01.05</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Item 9.4 / Achado 3.3</b>: Articulação com Comissão Permanente (Portaria Setec/MEC 8/2019) e boas práticas</td>
+<td class="org-left">UC-06.03</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Achados 3.1 e 3.9 / Seção 4.1</b>: Condições de permanência (transporte, PNAES) e predição (Sissa)</td>
+<td class="org-left">UC-01.03, UC-03.02, UC-05.03, UC-06.04</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org1a8cd5b" class="outline-2">
+<h2 id="org1a8cd5b"><span class="section-number-2">6.</span> Convenções Org-mode Utilizadas</h2>
+<div class="outline-text-2" id="text-6">
+<ul class="org-ul">
+<li>Cada Caso de Uso é um <i>heading</i> de nível 2 (<code>** UC-XX.YY Título</code>) contendo um bloco
+<code>:PROPERTIES:</code> com <code>ID</code>, <code>PACOTE</code>, <code>ATOR_PRINCIPAL</code>, <code>ATORES_SECUNDARIOS</code>,
+<code>PRIORIDADE</code>, <code>ACORDAO_REF</code> e <code>STATUS</code>.</li>
+<li>Permite filtragem direta no Emacs via <code>org-sparse-tree</code> (<code>C-c /</code>) ou <code>org-tags-view</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: GEPIS</p>
+<p class="date">Criado em: 2026-11-25 qua 16:31</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

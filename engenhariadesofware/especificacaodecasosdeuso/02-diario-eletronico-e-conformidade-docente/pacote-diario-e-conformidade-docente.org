@@ -12,6 +12,12 @@ falhas identificadas no *Achado 3.7 (itens 91, 94, 98 e 99)* do *Acórdão nº
 ausência de lançamento de frequência e notas reduz a confiabilidade dos dados de
 monitoramento da retenção e evasão.
 
+* Diagrama de Casos de Uso do Pacote (PlantUML)
+#+CAPTION: Pacote 02 — Diário Eletrônico e Conformidade Docente
+[[file:../diagramas/pacote-02-diario-e-conformidade.svg]]
+
+Fonte PlantUML: [[file:../diagramas/pacote-02-diario-e-conformidade.puml][pacote-02-diario-e-conformidade.puml]]
+
 * Casos de Uso
 
 ** UC-02.01 Registrar Frequência e Avaliações Tempestivamente no Período Letivo

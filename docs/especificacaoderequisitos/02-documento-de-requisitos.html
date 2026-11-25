@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+<head>
+<!-- 2026-11-25 qua 16:31 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documento de Requisitos de Software — Sistema de Acompanhamento da Evasão Escolar</title>
+<meta name="author" content="wgn" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --primary: #4f46e5; --bg: #ffffff; --fg: #1f2937; --muted: #6b7280; --border: #e5e7eb; --code-bg: #f3f4f6; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: var(--fg); background: var(--bg); max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1, h2, h3, h4 { color: #111827; margin-top: 1.75rem; }
+  h1.title { border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-top: 0; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: var(--code-bg); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  img, object, svg { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+  .figure { text-align: center; margin: 1.5rem 0; }
+  #table-of-contents { background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  #table-of-contents h2 { margin-top: 0; font-size: 1.1rem; }
+  .topnav { background: #f3f4f6; padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.92rem; }
+  #postamble { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div class="topnav"><a href="/evasaoescolar/docs/index.html">Documentação (Início)</a> | <a href="/evasaoescolar/docs/especificacaodecasosdeuso/README.html">Casos de Uso</a> | <a href="/evasaoescolar/docs/especificacaoderequisitos/README.html">Requisitos</a> | <a href="/evasaoescolar/">Aplicação</a></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Documento de Requisitos de Software — Sistema de Acompanhamento da Evasão Escolar</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org6ef554f">1. Prefácio</a>
+<ul>
+<li><a href="#org52cb558">1.1. Público-alvo</a></li>
+<li><a href="#org555c06d">1.2. Histórico de versões</a></li>
+</ul>
+</li>
+<li><a href="#orgda290bd">2. Introdução</a>
+<ul>
+<li><a href="#org3bb0d09">2.1. Necessidade do sistema</a></li>
+<li><a href="#org8ee4f5f">2.2. Escopo</a></li>
+<li><a href="#orga21f7ce">2.3. Relação com objetivos da organização</a></li>
+</ul>
+</li>
+<li><a href="#org265a310">3. Glossário</a></li>
+<li><a href="#orgd58a118">4. Definição dos requisitos de usuário</a>
+<ul>
+<li><a href="#orgcd62c05">4.1. RU-01 Identificar alunos em risco de evasão&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></a></li>
+<li><a href="#orga0f5f7d">4.2. RU-02 Registrar e acompanhar intervenções&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></a></li>
+<li><a href="#org0ddb700">4.3. RU-03 Consultar indicadores de evasão&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></a></li>
+<li><a href="#orgf6d3620">4.4. RU-04 Disponibilizar dados para pesquisa&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orgfb77883">5. Arquitetura do sistema</a></li>
+<li><a href="#org0cd46b0">6. Especificação dos requisitos de sistema</a>
+<ul>
+<li><a href="#orgac4e76d">6.1. Requisitos funcionais</a></li>
+<li><a href="#org9cf0319">6.2. Requisitos não funcionais</a></li>
+<li><a href="#org4fa11ea">6.3. Requisitos de domínio</a></li>
+</ul>
+</li>
+<li><a href="#org606f182">7. Modelos do sistema</a></li>
+<li><a href="#orge964066">8. Evolução do sistema</a></li>
+<li><a href="#org7217b18">9. Apêndices</a></li>
+<li><a href="#org7544ecd">10. Índice</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org6ef554f" class="outline-2">
+<h2 id="org6ef554f"><span class="section-number-2">1.</span> Prefácio</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org52cb558" class="outline-3">
+<h3 id="org52cb558"><span class="section-number-3">1.1.</span> Público-alvo</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+Equipe de desenvolvimento, coordenação pedagógica, pesquisadores do GEPIS
+e gestores educacionais.
+</p>
+</div>
+</div>
+<div id="outline-container-org555c06d" class="outline-3">
+<h3 id="org555c06d"><span class="section-number-3">1.2.</span> Histórico de versões</h3>
+<div class="outline-text-3" id="text-1-2">
+<table>
+
+
+<colgroup>
+<col  class="org-right">
+
+<col  class="org-right">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Versão</th>
+<th scope="col" class="org-right">Data</th>
+<th scope="col" class="org-left">Autor</th>
+<th scope="col" class="org-left">Mudanças</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">0.1</td>
+<td class="org-right">2026-10-06</td>
+<td class="org-left">&nbsp;</td>
+<td class="org-left">Estrutura inicial e requisitos-hipótese</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="outline-container-orgda290bd" class="outline-2">
+<h2 id="orgda290bd"><span class="section-number-2">2.</span> Introdução</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org3bb0d09" class="outline-3">
+<h3 id="org3bb0d09"><span class="section-number-3">2.1.</span> Necessidade do sistema</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+A evasão escolar raramente é um evento súbito: costuma ser precedida por
+sinais (faltas, queda de desempenho, problemas sociais). Esses sinais ficam
+dispersos entre professores, secretaria e orientação, o que atrasa a
+intervenção. O sistema deve reunir esses sinais, apontar alunos em risco e
+apoiar o acompanhamento das ações tomadas.
+</p>
+</div>
+</div>
+<div id="outline-container-org8ee4f5f" class="outline-3">
+<h3 id="org8ee4f5f"><span class="section-number-3">2.2.</span> Escopo</h3>
+<div class="outline-text-3" id="text-2-2">
+<ul class="org-ul">
+<li><b>Dentro do escopo:</b> registro/importação de dados escolares, indicador de
+risco, alertas, registro de intervenções, relatórios, exportação para pesquisa.</li>
+<li><b>Fora do escopo (a confirmar):</b> substituir o sistema acadêmico oficial,
+emissão de documentos oficiais.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga21f7ce" class="outline-3">
+<h3 id="orga21f7ce"><span class="section-number-3">2.3.</span> Relação com objetivos da organização</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+(preencher após o estudo de viabilidade)
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org265a310" class="outline-2">
+<h2 id="org265a310"><span class="section-number-2">3.</span> Glossário</h2>
+<div class="outline-text-2" id="text-3">
+<dl class="org-dl">
+<dt>Evasão</dt><dd>abandono da escola pelo aluno sem conclusão do curso/série
+(definição operacional a ser fixada com stakeholders).</dd>
+<dt>Abandono</dt><dd>(diferenciar de evasão conforme definição do INEP).</dd>
+<dt>Aluno em risco</dt><dd>aluno cujo indicador de risco ultrapassa o limiar configurado.</dd>
+<dt>Intervenção</dt><dd>ação registrada para evitar a evasão (contato, reunião, encaminhamento).</dd>
+<dt>Stakeholder</dt><dd>pessoa ou grupo afetado pelo sistema ou que influencia seus requisitos.</dd>
+</dl>
+</div>
+</div>
+<div id="outline-container-orgd58a118" class="outline-2">
+<h2 id="orgd58a118"><span class="section-number-2">4.</span> Definição dos requisitos de usuário</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Linguagem natural, sem detalhes de implementação, compreensível por
+não especialistas (Sommerville, seção 4.3).
+</p>
+</div>
+<div id="outline-container-orgcd62c05" class="outline-3">
+<h3 id="orgcd62c05"><span class="section-number-3">4.1.</span> RU-01 Identificar alunos em risco de evasão&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+O sistema deve indicar à coordenação os alunos com risco de evasão, com base
+em frequência, desempenho e outros fatores definidos pela escola.
+</p>
+</div>
+</div>
+<div id="outline-container-orga0f5f7d" class="outline-3">
+<h3 id="orga0f5f7d"><span class="section-number-3">4.2.</span> RU-02 Registrar e acompanhar intervenções&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+A equipe pedagógica deve poder registrar as ações realizadas com cada aluno
+em risco e acompanhar seus resultados.
+</p>
+</div>
+</div>
+<div id="outline-container-org0ddb700" class="outline-3">
+<h3 id="org0ddb700"><span class="section-number-3">4.3.</span> RU-03 Consultar indicadores de evasão&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+Gestores devem poder consultar indicadores agregados de risco e de evasão por
+escola, turma e período.
+</p>
+</div>
+</div>
+<div id="outline-container-orgf6d3620" class="outline-3">
+<h3 id="orgf6d3620"><span class="section-number-3">4.4.</span> RU-04 Disponibilizar dados para pesquisa&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+Pesquisadores autorizados devem poder obter dados anonimizados para estudar
+os fatores da evasão.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgfb77883" class="outline-2">
+<h2 id="orgfb77883"><span class="section-number-2">5.</span> Arquitetura do sistema</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+Visão de alto nível da distribuição de funções entre módulos (preencher na
+iteração 2). Módulos candidatos: cadastro/importação, motor de risco,
+alertas, intervenções, relatórios, exportação para pesquisa, autenticação.
+A camada de apresentação usa o App Shell <code>fzl-fund-appshell--lit</code> (ver RNF-08).
+</p>
+</div>
+</div>
+<div id="outline-container-org0cd46b0" class="outline-2">
+<h2 id="org0cd46b0"><span class="section-number-2">6.</span> Especificação dos requisitos de sistema</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+Versão detalhada dos requisitos de usuário. Use a forma padronizada
+recomendada por Sommerville: "O sistema deve&hellip;" para obrigatórios,
+"O sistema deveria&hellip;" para desejáveis; um requisito por item; com
+justificativa (<i>rationale</i>) e critério de aceitação.
+</p>
+</div>
+<div id="outline-container-orgac4e76d" class="outline-3">
+<h3 id="orgac4e76d"><span class="section-number-3">6.1.</span> Requisitos funcionais</h3>
+<div class="outline-text-3" id="text-6-1">
+</div>
+<div id="outline-container-org53cde83" class="outline-4">
+<h4 id="org53cde83"><span class="section-number-4">6.1.1.</span> RF-01 Registrar frequência por turma&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-1">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve permitir que o professor registre a presença
+dos alunos de uma turma em uma data.</li>
+<li><b>Justificativa:</b> frequência é o principal sinal precoce de evasão.</li>
+<li><b>Critério de aceitação:</b> o registro de uma turma de 40 alunos pode ser
+concluído em até 2 minutos.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org429fad8" class="outline-4">
+<h4 id="org429fad8"><span class="section-number-4">6.1.2.</span> RF-02 Importar dados do sistema acadêmico&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-2">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve importar matrículas, frequência e notas a partir
+de arquivo (CSV) exportado pelo sistema acadêmico da escola.</li>
+<li><b>Critério de aceitação:</b> um arquivo com erros é rejeitado com relatório das
+linhas inválidas, sem gravar dados parciais.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org510fa8f" class="outline-4">
+<h4 id="org510fa8f"><span class="section-number-4">6.1.3.</span> RF-03 Calcular indicador de risco&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-3">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve calcular, para cada aluno, um indicador de risco
+a partir de critérios e pesos configuráveis pela coordenação.</li>
+<li><b>Justificativa:</b> cada escola tem contexto diferente.</li>
+<li><b>Critério de aceitação:</b> alterar um peso recalcula os indicadores e a lista
+de risco reflete a mudança.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgaa84b3d" class="outline-4">
+<h4 id="orgaa84b3d"><span class="section-number-4">6.1.4.</span> RF-04 Emitir alertas de risco&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-4">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve notificar a coordenação quando um aluno
+ultrapassar o limiar de risco.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org715c0c6" class="outline-4">
+<h4 id="org715c0c6"><span class="section-number-4">6.1.5.</span> RF-05 Registrar intervenção&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-5">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve permitir registrar intervenções (data, tipo,
+responsável, descrição, resultado, próximo acompanhamento).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org641b723" class="outline-4">
+<h4 id="org641b723"><span class="section-number-4">6.1.6.</span> RF-06 Gerar relatórios de indicadores&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-6">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve gerar relatórios filtráveis por escola, turma e
+período, exportáveis em PDF e CSV.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb07a11e" class="outline-4">
+<h4 id="orgb07a11e"><span class="section-number-4">6.1.7.</span> RF-07 Exportar dados anonimizados&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-1-7">
+<ul class="org-ul">
+<li><b>Descrição:</b> O sistema deve exportar conjuntos de dados sem identificadores
+pessoais diretos para usuários com perfil de pesquisador.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org9cf0319" class="outline-3">
+<h3 id="org9cf0319"><span class="section-number-3">6.2.</span> Requisitos não funcionais</h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+Classificação de Sommerville (fig. 4.3): requisitos de <b>produto</b>
+(usabilidade, eficiência, confiança, proteção), <b>organizacionais</b>
+(ambientais, operacionais, de desenvolvimento) e <b>externos</b>
+(regulatórios, éticos, legais). Devem ser quantificados sempre que possível
+(fig. 4.5: velocidade, tamanho, facilidade de uso, confiabilidade,
+robustez, portabilidade).
+</p>
+</div>
+<div id="outline-container-orgfc4b6a4" class="outline-4">
+<h4 id="orgfc4b6a4"><span class="section-number-4">6.2.1.</span> RNF-01 Usabilidade (produto)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-1">
+<p>
+Professores devem conseguir usar as funções de registro após no máximo
+30 minutos de treinamento. <i>Métrica:</i> taxa de erros &lt; 2 por sessão após treinamento.
+</p>
+</div>
+</div>
+<div id="outline-container-org6c8eeee" class="outline-4">
+<h4 id="org6c8eeee"><span class="section-number-4">6.2.2.</span> RNF-02 Desempenho (produto)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-2">
+<p>
+A lista de alunos em risco de uma escola deve ser exibida em até 3 segundos
+para 95% das requisições.
+</p>
+</div>
+</div>
+<div id="outline-container-org0134a0d" class="outline-4">
+<h4 id="org0134a0d"><span class="section-number-4">6.2.3.</span> RNF-03 Acesso móvel (produto)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-3">
+<p>
+O registro de frequência deve funcionar em navegador de celular.
+</p>
+</div>
+</div>
+<div id="outline-container-org836edf1" class="outline-4">
+<h4 id="org836edf1"><span class="section-number-4">6.2.4.</span> RNF-04 Controle de acesso (produto/proteção)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-4">
+<p>
+Cada usuário só deve acessar dados dos alunos das turmas/escolas vinculadas
+ao seu perfil; todo acesso a dados pessoais deve ser registrado em log.
+</p>
+</div>
+</div>
+<div id="outline-container-orga4411e9" class="outline-4">
+<h4 id="orga4411e9"><span class="section-number-4">6.2.5.</span> RNF-05 Conformidade com a LGPD (externo/legal)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-5">
+<p>
+O tratamento de dados pessoais de crianças e adolescentes deve atender à
+Lei 13.709/2018 (LGPD, art. 14) e ao ECA.
+</p>
+</div>
+</div>
+<div id="outline-container-org338bfdd" class="outline-4">
+<h4 id="org338bfdd"><span class="section-number-4">6.2.6.</span> RNF-06 Ética em pesquisa (externo/ético)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-6">
+<p>
+O uso de dados para pesquisa deve seguir protocolo aprovado em Comitê de
+Ética em Pesquisa (Res. CNS 510/2016).
+</p>
+</div>
+</div>
+<div id="outline-container-org334dc35" class="outline-4">
+<h4 id="org334dc35"><span class="section-number-4">6.2.7.</span> RNF-07 Tecnologia (organizacional/desenvolvimento)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-7">
+<p>
+O sistema deve ser desenvolvido com software livre e implantável na
+infraestrutura disponível (a definir com a equipe de TI).
+</p>
+</div>
+</div>
+<div id="outline-container-orgce0743c" class="outline-4">
+<h4 id="orgce0743c"><span class="section-number-4">6.2.8.</span> RNF-08 Uso do App Shell fzl-fund-appshell&ndash;lit (organizacional/desenvolvimento)</h4>
+<div class="outline-text-4" id="text-6-2-8">
+<ul class="org-ul">
+<li><p>
+<b>Descrição:</b> A interface do sistema deve ser construída sobre o App Shell
+<a href="https://github.com/wagnermarques/fzl-fund-appshell--lit">fzl-fund-appshell&ndash;lit</a>, herdando sua stack e seu padrão de camadas:
+</p>
+<ul class="org-ul">
+<li>componentes de UI como Web Components em Lit, com Material Web (Material 3);</li>
+<li>build com Vite e distribuição como PWA instalável (vite-plugin-pwa/Workbox);</li>
+<li>roteamento por <i>hash router</i> (compatível com hospedagem estática);</li>
+<li>estado local <i>offline-first</i> via <i>storage-service</i>;</li>
+<li>backend: o <a href="https://github.com/wagnermarques/fzlbpms">fzlbpms</a> (bundles Apache Camel rodando no Apache Karaf,
+um por front-end de projeto);</li>
+<li>configuração declarativa via <code>appshell.config.js</code> (<code>defineAppShellConfig</code>).</li>
+</ul>
+<p>
+As funcionalidades do sistema devem ser implementadas como componentes e
+rotas carregados dentro desse shell.
+</p></li>
+<li><b>Justificativa:</b> reaproveitar uma base técnica já definida e testada pelo
+grupo, padronizar os projetos e herdar PWA, offline e acessibilidade.</li>
+<li><b>Critério de aceitação:</b> todas as telas são rotas/componentes do App Shell,
+sem uma estrutura de aplicação paralela; a versão do App Shell utilizada
+está declarada em <code>package.json</code>.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5ed2bd2" class="outline-4">
+<h4 id="org5ed2bd2"><span class="section-number-4">6.2.9.</span> RNF-09 Acessibilidade (produto/usabilidade)&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-2-9">
+<p>
+O sistema deveria manter os recursos de acessibilidade do App Shell: fontes
+Atkinson Hyperlegible e OpenDyslexic, temas claro, escuro e de alto
+contraste, e ampliação de texto de 1x a 2x.
+</p>
+</div>
+</div>
+<div id="outline-container-orga1194dc" class="outline-4">
+<h4 id="orga1194dc"><span class="section-number-4">6.2.10.</span> Pontos a negociar decorrentes do RNF-08</h4>
+<div class="outline-text-4" id="text-6-2-10">
+<p>
+O App Shell foi pensado para apps que funcionam sem conta e sem backend.
+Este sistema trata dados pessoais de menores, por isso estes pontos precisam
+ser resolvidos junto com RNF-04 e RNF-05:
+</p>
+<ul class="org-ul">
+<li><b>Dados locais:</b> dados de alunos guardados em <code>localStorage</code> ficam em
+dispositivos possivelmente compartilhados na escola. Definir o que pode ser
+armazenado localmente, e se o armazenamento deve ser cifrado ou limpo ao sair.</li>
+<li><b>Backend obrigatório:</b> aqui o backend (fzlbpms, bundle Camel/Karaf deste
+projeto) e a autenticação provavelmente serão obrigatórios, e não opcionais como no App Shell.</li>
+<li><b>Hospedagem:</b> GitHub Pages serve o front-end; definir onde os dados ficam
+hospedados para atender à LGPD.</li>
+<li><b>Analytics:</b> o App Shell tem suporte a GA4. Avaliar se o uso é permitido com
+usuários menores de idade, ou desativá-lo.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org4fa11ea" class="outline-3">
+<h3 id="org4fa11ea"><span class="section-number-3">6.3.</span> Requisitos de domínio</h3>
+<div class="outline-text-3" id="text-6-3">
+</div>
+<div id="outline-container-org9fd8692" class="outline-4">
+<h4 id="org9fd8692"><span class="section-number-4">6.3.1.</span> RD-01 Frequência mínima legal&nbsp;&nbsp;&nbsp<span class="tag"><span class="HIPOTESE">HIPOTESE</span></span></h4>
+<div class="outline-text-4" id="text-6-3-1">
+<p>
+O cálculo de frequência deve considerar a exigência de 75% de frequência
+mínima do total de horas letivas.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org606f182" class="outline-2">
+<h2 id="org606f182"><span class="section-number-2">7.</span> Modelos do sistema</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+Modelos a produzir na iteração 2 (Sommerville, cap. 5):
+</p>
+<ul class="org-ul">
+<li>Modelo de contexto (sistema × sistema acadêmico, e-mail, usuários).</li>
+<li>Diagrama de casos de uso por ator.</li>
+<li>Diagrama de atividades do fluxo "aluno em risco → intervenção".</li>
+<li>Modelo de dados (aluno, turma, frequência, nota, intervenção, usuário).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge964066" class="outline-2">
+<h2 id="orge964066"><span class="section-number-2">8.</span> Evolução do sistema</h2>
+<div class="outline-text-2" id="text-8">
+<p>
+Suposições fundamentais e mudanças previstas:
+</p>
+<ul class="org-ul">
+<li>Integração direta (API) com o sistema acadêmico em vez de CSV.</li>
+<li>Modelo preditivo (aprendizado de máquina) substituindo os pesos manuais.</li>
+<li>Uso em múltiplas escolas/redes.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7217b18" class="outline-2">
+<h2 id="org7217b18"><span class="section-number-2">9.</span> Apêndices</h2>
+<div class="outline-text-2" id="text-9">
+<ul class="org-ul">
+<li>Legislação de referência (LDB, ECA, LGPD, Res. CNS 510/2016).</li>
+<li>Definições do INEP para abandono/evasão.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7544ecd" class="outline-2">
+<h2 id="org7544ecd"><span class="section-number-2">10.</span> Índice</h2>
+<div class="outline-text-2" id="text-10">
+<p>
+Gerado na exportação.
+</p>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: wgn</p>
+<p class="date">Criado em: 2026-11-25 qua 16:31</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

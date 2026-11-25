@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+<head>
+<!-- 2026-11-25 qua 16:31 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pacote 05 — Intervenções e Assistência Estudantil</title>
+<meta name="author" content="GEPIS" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --primary: #4f46e5; --bg: #ffffff; --fg: #1f2937; --muted: #6b7280; --border: #e5e7eb; --code-bg: #f3f4f6; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: var(--fg); background: var(--bg); max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1, h2, h3, h4 { color: #111827; margin-top: 1.75rem; }
+  h1.title { border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-top: 0; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: var(--code-bg); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  img, object, svg { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+  .figure { text-align: center; margin: 1.5rem 0; }
+  #table-of-contents { background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  #table-of-contents h2 { margin-top: 0; font-size: 1.1rem; }
+  .topnav { background: #f3f4f6; padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.92rem; }
+  #postamble { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div class="topnav"><a href="/evasaoescolar/docs/index.html">Documentação (Início)</a> | <a href="/evasaoescolar/docs/especificacaodecasosdeuso/README.html">Casos de Uso</a> | <a href="/evasaoescolar/docs/especificacaoderequisitos/README.html">Requisitos</a> | <a href="/evasaoescolar/">Aplicação</a></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Pacote 05 — Intervenções e Assistência Estudantil</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org2e43ab8">1. Visão Geral do Pacote</a></li>
+<li><a href="#org47d7f9a">2. Diagrama de Casos de Uso do Pacote (PlantUML)</a></li>
+<li><a href="#orgd71a711">3. Casos de Uso</a>
+<ul>
+<li><a href="#org061c537">3.1. UC-05.01 Registrar e Acompanhar Intervenções Individuais e Coletivas</a></li>
+<li><a href="#orgef0ad67">3.2. UC-05.02 Gerenciar Comunicação e Engajamento com Responsáveis e Familiares</a></li>
+<li><a href="#orgb55efcb">3.3. UC-05.03 Gerenciar Auxílios de Assistência Estudantil e Avaliar Impacto na Permanência</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org2e43ab8" class="outline-2">
+<h2 id="org2e43ab8"><span class="section-number-2">1.</span> Visão Geral do Pacote</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Este pacote compreende as <i>features</i> operacionais de execução e acompanhamento
+das ações de intervenção pedagógica, acolhimento familiar, reforço/tutoria e
+gestão de benefícios de assistência estudantil (PNAES, alimentação, transporte),
+garantindo atenção prioritária a grupos vulneráveis socioeconomicamente e cursos
+de licenciatura, conforme <b>Acórdão nº 986/2024 – TCU – Plenário</b> (itens
+9.3.1.1, 9.3.1.2 e Achados 3.1, 3.6 e 3.9).
+</p>
+</div>
+</div>
+<div id="outline-container-org47d7f9a" class="outline-2">
+<h2 id="org47d7f9a"><span class="section-number-2">2.</span> Diagrama de Casos de Uso do Pacote (PlantUML)</h2>
+<div class="outline-text-2" id="text-2">
+
+<figure id="org1ad6ccd">
+<img src="../diagramas/pacote-05-intervencoes-assistencia.svg" alt="pacote-05-intervencoes-assistencia.svg" class="org-svg">
+
+<figcaption><span class="figure-number">Figura 1: </span>Pacote 05 — Intervenções e Assistência Estudantil</figcaption>
+</figure>
+
+<p>
+Fonte PlantUML: <a href="../diagramas/pacote-05-intervencoes-assistencia.puml">pacote-05-intervencoes-assistencia.puml</a>
+</p>
+</div>
+</div>
+<div id="outline-container-orgd71a711" class="outline-2">
+<h2 id="orgd71a711"><span class="section-number-2">3.</span> Casos de Uso</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org061c537" class="outline-3">
+<h3 id="org061c537"><span class="section-number-3">3.1.</span> UC-05.01 Registrar e Acompanhar Intervenções Individuais e Coletivas</h3>
+<div class="outline-text-3" id="text-3-1">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Prontuário de Intervenções e Acompanhamento de Resultados.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende à necessidade de execução efetiva e rastreável das ações de intervenção
+previstas nos planos estratégicos (<b>Achado 3.6, itens 80-84</b> do Acórdão nº
+986/2024 – TCU – Plenário), com atenção especial a estudantes de grupos
+vulneráveis socioeconomicamente (<b>item 9.3.1.1</b>) e cursos de licenciatura
+(<b>item 9.3.1.2</b>), além de contemplar reforço escolar e tutoria/monitoria
+destacados no <b>item 9 do Voto</b> (Acórdão 506/2013) e na <b>Seção 4.1 (item 134)</b>.</li>
+<li><b>Descrição:</b> Permite abrir, atribuir, executar e avaliar o desfecho de
+intervenções (entrevista de acolhimento, plano de estudos, reforço escolar,
+tutoria por pares, encaminhamento multiprofissional) para alunos em risco.</li>
+<li><b>Pré-condições:</b> Aluno sinalizado em risco (UC-03.02) ou encaminhado por
+docente/coordenação.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>A partir de um alerta de risco ou demanda, o <b>Coordenador de Curso</b> ou
+<b>Coordenador Geral</b> abre uma intervenção vinculada ao <b>Aluno</b> (ou turma) e
+à ação correspondente do Plano Estratégico.</li>
+<li>O sistema registra o tipo de intervenção (reforço escolar, tutoria por
+pares, atendimento psicopedagógico, reunião com família), o responsável pela
+execução (ex.: <b>Professor</b> ou equipe) e o prazo.</li>
+<li>O <b>Professor</b> ou responsável executa a ação (ex.: sessões de reforço ou
+acompanhamento em sala) e registra os atendimentos realizados.</li>
+<li>Quando aplicável, o <b>Aluno</b>, o <b>Responsável pelo aluno</b> e os <b>Familiares</b>
+são envolvidos e têm sua participação/compromissos registrados.</li>
+<li>Após período definido, o <b>Coordenador de Curso</b> avalia o resultado da
+intervenção (melhora de frequência/nota, permanência ou persistência do risco).</li>
+</ol></li>
+<li><b>Pós-condições:</b> Histórico completo de intervenções e efetividade por estudante
+e por tipo de ação registrado no sistema.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgef0ad67" class="outline-3">
+<h3 id="orgef0ad67"><span class="section-number-3">3.2.</span> UC-05.02 Gerenciar Comunicação e Engajamento com Responsáveis e Familiares</h3>
+<div class="outline-text-3" id="text-3-2">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Canal de Comunicação Preventiva Escola–Família.</li>
+<li><b>Referência ao Acórdão:</b>
+Apoia o enfrentamento dos fatores individuais e externos ao estudante listados
+na <b>Figura 2 do Relatório</b> do Acórdão nº 986/2024 – TCU – Plenário e promove a
+participação dos segmentos na identificação de dificuldades e soluções (<b>Achado
+3.5, item 73</b>).</li>
+<li><b>Descrição:</b> Centraliza convocações, notificações de ausência/risco,
+agendamento de reuniões e registro de contatos realizados com responsáveis e
+familiares, respeitando a maioridade e a privacidade do estudante.</li>
+<li><b>Pré-condições:</b> Contatos atualizados do responsável pelo aluno e familiares no
+cadastro discente (Pacote 01).</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Coordenador de Curso</b> ou <b>Professor</b> (via coordenação) solicita contato
+com o <b>Responsável pelo aluno</b> ou <b>Familiares</b> diante de faltas recorrentes
+ou necessidade de apoio externo.</li>
+<li>O <b>Funcionário da Secretaria</b> ou a coordenação registra tentativas de
+contato (mensagem, ligação, convocação pelo portal) e agenda reunião
+presencial ou remota.</li>
+<li>O <b>Responsável pelo aluno</b> ou <b>Familiares</b> confirmam presença e participam
+do atendimento, podendo relatar dificuldades externas (trabalho, saúde,
+transporte, questões familiares) que impactam o <b>Aluno</b>.</li>
+<li>O sistema registra a ata resumida e os encaminhamentos acordados.</li>
+</ol></li>
+<li><b>Fluxos Alternativos:</b>
+<ul class="org-ul">
+<li><b>A1 — Estudante maior de idade:</b> Para alunos maiores de idade, o envio de
+informações detalhadas a <b>Familiares</b> depende de autorização expressa do
+<b>Aluno</b> no sistema (conformidade com LGPD).</li>
+</ul></li>
+<li><b>Pós-condições:</b> Registro auditável de contatos familiares integrado ao
+prontuário de intervenções do aluno.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb55efcb" class="outline-3">
+<h3 id="orgb55efcb"><span class="section-number-3">3.3.</span> UC-05.03 Gerenciar Auxílios de Assistência Estudantil e Avaliar Impacto na Permanência</h3>
+<div class="outline-text-3" id="text-3-3">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Gestão de Benefícios de Assistência Estudantil (PNAES/Alimentação/Transporte) e Painel de Efetividade.</li>
+<li><b>Referência ao Acórdão:</b>
+Endereça as lacunas apontadas no <b>Achado 3.1 (itens 20-29)</b> (insuficiência de
+recursos para assistência estudantil, alimentação escolar e transporte), no
+<b>Achado 3.9 (itens 124-131)</b> (ausência de avaliação da efetividade do PNAES na
+redução das taxas de retenção e evasão, necessária para orientar a priorização
+e alocação de recursos) e no <b>item 9.3.1.1</b> (redução de desigualdades de grupos
+vulneráveis), dialogando com o <b>item 25 do Voto</b> (conjunto padronizado de dados
+para avaliar impacto do PNAES) e <b>item 33 do Voto</b> (incentivos como Programa
+Pé-de-Meia).</li>
+<li><b>Descrição:</b> Registra solicitações, concessões e acompanhamento de auxílios
+estudantis (permanência, alimentação, transporte, moradia, programas federais)
+e cruza esses dados com as taxas de retenção e evasão dos beneficiários.</li>
+<li><b>Pré-condições:</b> Editais/programas de assistência estudantil configurados e
+dados socioeconômicos (UC-01.01, UC-01.02, UC-01.03) atualizados.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Aluno</b> (ou <b>Responsável pelo aluno</b>) solicita auxílio estudantil
+(alimentação, transporte, permanência) anexando informações socioeconômicas.</li>
+<li>O <b>Funcionário da Secretaria</b> confere a documentação básica de vínculo e
+situação cadastral; o <b>Diretor Acadêmico</b> valida a regularidade da matrícula.</li>
+<li>O <b>Coordenador Geral</b> (junto à equipe multiprofissional) analisa a
+vulnerabilidade e aprova a concessão do benefício conforme critérios e
+orçamento disponíveis.</li>
+<li>O sistema acompanha continuamente a frequência e a permanência dos alunos
+beneficiados versus não beneficiados em perfil equivalente.</li>
+<li>O <b>Diretor de Escola</b> e o <b>Coordenador Geral</b> consultam indicadores de
+efetividade dos auxílios (taxa de retenção e evasão por tipo de benefício)
+para subsidiar a alocação orçamentária da unidade.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Histórico de benefícios vinculado à trajetória discente,
+gerando evidências sobre a efetividade da assistência estudantil na redução da
+evasão.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: GEPIS</p>
+<p class="date">Criado em: 2026-11-25 qua 16:31</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

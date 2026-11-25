@@ -11,6 +11,12 @@ trajetória acadêmica, garantindo a qualidade das estatísticas oficiais enviad
 Plataforma Nilo Peçanha (PNP) e a redução de lacunas informacionais apontadas no
 *Acórdão nº 986/2024 – TCU – Plenário* (TC 014.924/2023-4).
 
+* Diagrama de Casos de Uso do Pacote (PlantUML)
+#+CAPTION: Pacote 01 — Gestão Acadêmica e Dados Discentes
+[[file:../diagramas/pacote-01-gestao-academica.svg]]
+
+Fonte PlantUML: [[file:../diagramas/pacote-01-gestao-academica.puml][pacote-01-gestao-academica.puml]]
+
 * Casos de Uso
 
 ** UC-01.01 Coletar e Atualizar Dados de Cor/Raça e Renda Familiar Per Capita

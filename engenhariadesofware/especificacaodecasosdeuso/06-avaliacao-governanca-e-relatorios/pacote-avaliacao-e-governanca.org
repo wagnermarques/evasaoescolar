@@ -11,6 +11,12 @@ estratégias, articulação com a Comissão Permanente da SETEC/MEC e exportaç�
 dados anonimizados para pesquisa. Atende aos *itens 9.1.3 e 9.4* e aos *Achados
 3.3, 3.6 e 3.9* do *Acórdão nº 986/2024 – TCU – Plenário* (TC 014.924/2023-4).
 
+* Diagrama de Casos de Uso do Pacote (PlantUML)
+#+CAPTION: Pacote 06 — Avaliação, Governança e Relatórios
+[[file:../diagramas/pacote-06-avaliacao-governanca.svg]]
+
+Fonte PlantUML: [[file:../diagramas/pacote-06-avaliacao-governanca.puml][pacote-06-avaliacao-governanca.puml]]
+
 * Casos de Uso
 
 ** UC-06.01 Monitorar Execução e Avaliar Efetividade Anual do Plano Estratégico

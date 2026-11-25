@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+<head>
+<!-- 2026-11-25 qua 16:31 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pacote 06 — Avaliação, Governança e Relatórios</title>
+<meta name="author" content="GEPIS" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --primary: #4f46e5; --bg: #ffffff; --fg: #1f2937; --muted: #6b7280; --border: #e5e7eb; --code-bg: #f3f4f6; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: var(--fg); background: var(--bg); max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1, h2, h3, h4 { color: #111827; margin-top: 1.75rem; }
+  h1.title { border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-top: 0; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: var(--code-bg); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  img, object, svg { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+  .figure { text-align: center; margin: 1.5rem 0; }
+  #table-of-contents { background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  #table-of-contents h2 { margin-top: 0; font-size: 1.1rem; }
+  .topnav { background: #f3f4f6; padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.92rem; }
+  #postamble { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div class="topnav"><a href="/evasaoescolar/docs/index.html">Documentação (Início)</a> | <a href="/evasaoescolar/docs/especificacaodecasosdeuso/README.html">Casos de Uso</a> | <a href="/evasaoescolar/docs/especificacaoderequisitos/README.html">Requisitos</a> | <a href="/evasaoescolar/">Aplicação</a></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Pacote 06 — Avaliação, Governança e Relatórios</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgbe39608">1. Visão Geral do Pacote</a></li>
+<li><a href="#org53c13e6">2. Diagrama de Casos de Uso do Pacote (PlantUML)</a></li>
+<li><a href="#org410f511">3. Casos de Uso</a>
+<ul>
+<li><a href="#org1f26308">3.1. UC-06.01 Monitorar Execução e Avaliar Efetividade Anual do Plano Estratégico</a></li>
+<li><a href="#orgda0cf68">3.2. UC-06.02 Propor e Aprovar Reformulação do Plano Estratégico</a></li>
+<li><a href="#org274b1b6">3.3. UC-06.03 Consolidar Relatórios para Comissão Permanente e Compartilhar Boas Práticas</a></li>
+<li><a href="#orga046293">3.4. UC-06.04 Exportar Dados Anonimizados para Pesquisa e Estudos de Efetividade</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgbe39608" class="outline-2">
+<h2 id="orgbe39608"><span class="section-number-2">1.</span> Visão Geral do Pacote</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Este pacote reúne as <i>features</i> de monitoramento e avaliação periódica
+(no mínimo anual) do Plano Estratégico de Permanência e Êxito, reformulação de
+estratégias, articulação com a Comissão Permanente da SETEC/MEC e exportação de
+dados anonimizados para pesquisa. Atende aos <b>itens 9.1.3 e 9.4</b> e aos <b>Achados
+3.3, 3.6 e 3.9</b> do <b>Acórdão nº 986/2024 – TCU – Plenário</b> (TC 014.924/2023-4).
+</p>
+</div>
+</div>
+<div id="outline-container-org53c13e6" class="outline-2">
+<h2 id="org53c13e6"><span class="section-number-2">2.</span> Diagrama de Casos de Uso do Pacote (PlantUML)</h2>
+<div class="outline-text-2" id="text-2">
+
+<figure id="orgc3cb7f5">
+<img src="../diagramas/pacote-06-avaliacao-governanca.svg" alt="pacote-06-avaliacao-governanca.svg" class="org-svg">
+
+<figcaption><span class="figure-number">Figura 1: </span>Pacote 06 — Avaliação, Governança e Relatórios</figcaption>
+</figure>
+
+<p>
+Fonte PlantUML: <a href="../diagramas/pacote-06-avaliacao-governanca.puml">pacote-06-avaliacao-governanca.puml</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org410f511" class="outline-2">
+<h2 id="org410f511"><span class="section-number-2">3.</span> Casos de Uso</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org1f26308" class="outline-3">
+<h3 id="org1f26308"><span class="section-number-3">3.1.</span> UC-06.01 Monitorar Execução e Avaliar Efetividade Anual do Plano Estratégico</h3>
+<div class="outline-text-3" id="text-3-1">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Painel de Monitoramento de Ações e Avaliação Anual de Resultados.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende diretamente ao <b>item 9.1.3</b> e ao <b>Achado 3.6 (itens 80-86)</b> do Acórdão
+nº 986/2024 – TCU – Plenário, que aponta o cumprimento parcial das ações e a
+ausência de monitoramento e avaliação periódica (no mínimo anual, conforme
+Fase 5 da Nota Informativa 138/2015, <b>item 84</b>), impossibilitando verificar se
+as medidas impactaram a transformação da evasão e dificultando o processo
+decisório.</li>
+<li><b>Descrição:</b> Acompanha o percentual de execução e o cumprimento de prazos de
+cada ação do Plano Estratégico e consolida a avaliação anual de impacto sobre
+os indicadores de evasão, retenção e conclusão em relação às metas (UC-04.02).</li>
+<li><b>Pré-condições:</b> Plano Estratégico vigente com ações priorizadas (UC-04.04) e
+metas definidas (UC-04.02).</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>Ao longo do ano letivo, o <b>Coordenador de Curso</b>, o <b>Diretor Acadêmico</b> e
+o <b>Diretor de Serviços</b> atualizam o andamento, os marcos e as dificuldades
+encontradas nas ações sob sua responsabilidade.</li>
+<li>O sistema calcula automaticamente a taxa de cumprimento do plano (ações
+concluídas, em andamento, atrasadas ou não iniciadas).</li>
+<li>No ciclo anual de avaliação (mínimo 1 vez ao ano), o <b>Coordenador Geral</b>
+consolida os resultados quantitativos (variação de evasão, retenção e
+conclusão por curso e grupo vulnerável) e qualitativos (dificuldades de
+execução).</li>
+<li>O sistema compara os resultados alcançados com as metas fixadas (PNE
+11.11/12.3) e gera o <b>Relatório Anual de Monitoramento e Avaliação</b>.</li>
+<li>O <b>Diretor de Escola</b> analisa e homologa o relatório de avaliação.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Avaliação anual formalizada com evidências de impacto das
+ações sobre a evasão e retenção.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgda0cf68" class="outline-3">
+<h3 id="orgda0cf68"><span class="section-number-3">3.2.</span> UC-06.02 Propor e Aprovar Reformulação do Plano Estratégico</h3>
+<div class="outline-text-3" id="text-3-2">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Fluxo de Reformulação e Versionamento Baseado em Evidências.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende aos <b>itens 9.1.2, 9.1.3 e 9.3.1</b> e aos <b>Achados 3.4 (itens 59-61)</b> e
+<b>3.6 (itens 82 e 84)</b> do Acórdão nº 986/2024 – TCU – Plenário, garantindo que,
+a partir dos resultados do monitoramento e da avaliação anual, sejam propostas
+reformulações fundamentadas para manter a estratégia atualizada e efetiva.</li>
+<li><b>Descrição:</b> Permite ajustar, substituir ou encerrar ações do Plano Estratégico
+com base nos resultados da avaliação anual (UC-06.01) e em atualizações do
+diagnóstico.</li>
+<li><b>Pré-condições:</b> Relatório de Avaliação Anual concluído (UC-06.01).</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>Com base no relatório de avaliação, o <b>Coordenador Geral</b> e os
+<b>Coordenadores de Curso</b> propõem alterações nas ações (manter, ajustar
+escopo, substituir ação ineficaz ou incluir nova ação priorizada).</li>
+<li>O <b>Diretor de Serviços</b> e o <b>Diretor Acadêmico</b> reavaliam a exequibilidade
+operacional das alterações propostas.</li>
+<li>O <b>Diretor de Escola</b> aprova a nova revisão do Plano Estratégico, mantendo o
+histórico de versões e justificativas para auditoria.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Plano Estratégico atualizado com base em evidências recentes de
+monitoramento.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org274b1b6" class="outline-3">
+<h3 id="org274b1b6"><span class="section-number-3">3.3.</span> UC-06.03 Consolidar Relatórios para Comissão Permanente e Compartilhar Boas Práticas</h3>
+<div class="outline-text-3" id="text-3-3">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Exportação de Evidências para Governança Externa (SETEC/MEC) e Repositório de Boas Práticas.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende ao <b>item 9.4</b> e ao <b>Achado 3.3 (itens 45-55)</b> do Acórdão nº 986/2024 –
+TCU – Plenário, que deu ciência ao MEC sobre a ausência de atuação da Comissão
+Permanente de Acompanhamento das Ações de Permanência e Êxito dos Estudantes
+(Portaria Setec/MEC 8/2019), destacando a necessidade de acompanhamento dos
+planos, proposição de melhorias, disseminação de boas práticas e canais de
+atuação conjunta entre instituições.</li>
+<li><b>Descrição:</b> Gera pacote padronizado de prestação de contas (plano vigente,
+metas, avaliação anual e boas práticas documentadas) para envio à Comissão
+Permanente/órgãos centrais e intercâmbio com outras unidades da rede.</li>
+<li><b>Pré-condições:</b> Plano Estratégico aprovado e relatório anual homologado.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Coordenador Geral</b> seleciona o ciclo anual e marca as ações bem-sucedidas
+a serem documentadas como boas práticas (contexto, execução, resultados).</li>
+<li>O <b>Diretor Acadêmico</b> anexa os indicadores oficiais consolidados.</li>
+<li>O <b>Diretor de Escola</b> valida e exporta o dossiê padronizado para submissão
+à Comissão Permanente de Acompanhamento (SETEC/MEC) ou rede de gestores.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Evidências de governança e boas práticas prontas para
+monitoramento externo e cooperação interinstitucional.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga046293" class="outline-3">
+<h3 id="orga046293"><span class="section-number-3">3.4.</span> UC-06.04 Exportar Dados Anonimizados para Pesquisa e Estudos de Efetividade</h3>
+<div class="outline-text-3" id="text-3-4">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Exportador Anonimizado para Pesquisa Científica e Avaliação de Políticas Públicas (LGPD).</li>
+<li><b>Referência ao Acórdão:</b>
+Apoia os estudos técnicos de efetividade do PNAES (<b>Achado 3.9, itens 124-131</b>),
+o monitoramento de desigualdades educacionais (<b>Achado 3.8</b> e <b>item 9.3.1.1</b>) e
+os estudos sobre evasão na Rede Federal (<b>Seção 4.2, itens 138-140</b>, CGEE/MEC),
+em alinhamento ao requisito <b>RU-04</b> da especificação de requisitos do projeto.</li>
+<li><b>Descrição:</b> Gera conjuntos de dados anonimizados (sem identificação nominal ou
+CPF) contendo variáveis acadêmicas, socioeconômicas, de benefícios e de
+intervenções para pesquisa acadêmica e avaliação de políticas públicas.</li>
+<li><b>Pré-condições:</b> Solicitação de pesquisa autorizada institucionalmente e
+regras de anonimização configuradas (conformidade com a LGPD).</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Coordenador Geral</b> ou pesquisador autorizado solicita extração de dados
+indicando o escopo temporal e as variáveis necessárias (ex.: trajetória,
+cor/raça, renda, PcD, quilombola, benefícios PNAES, intervenções).</li>
+<li>O <b>Diretor Acadêmico</b> (ou <b>Diretor de Escola</b>) analisa e aprova a
+solicitação.</li>
+<li>O sistema aplica pseudonimização/anonimização irreversível nos
+identificadores pessoais e gera o arquivo em formato aberto (CSV/JSON) com
+dicionário de dados e registro de auditoria da extração.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Base anonimizada disponibilizada com segurança jurídica e
+rastreabilidade para pesquisas sobre evasão e efetividade de políticas.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: GEPIS</p>
+<p class="date">Criado em: 2026-11-25 qua 16:31</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

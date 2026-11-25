@@ -1,0 +1,50 @@
+@startuml
+title Pacote 04 — Planejamento Estratégico e Priorização\n(Acórdão nº 986/2024 – TCU – Plenário, itens 9.1, 9.3.1 e 9.3.2)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Diretor de Escola" as DirEscola
+actor "Coordenador Geral" as CoordGeral
+actor "Coordenador de Curso" as CoordCurso
+actor "Diretor Acadêmico" as DirAcad
+actor "Diretor de Serviços" as DirServ
+actor "Funcionário da Secretaria" as Sec
+actor "Professor" as Prof
+actor "Aluno" as Aluno
+actor "Responsável pelo aluno" as Resp
+actor "Familiares" as Fam
+
+rectangle "04. Planejamento Estratégico e Priorização" {
+  usecase "UC-04.01 Elaborar e Atualizar Plano\nAlinhado ao PDI e Modelo Lógico" as UC0401
+  usecase "UC-04.02 Fixar Metas Graduais de\nConclusão (Ref. PNE 90%)" as UC0402
+  usecase "UC-04.03 Realizar Diagnóstico Participativo\ne Ranquear Causas da Evasão" as UC0403
+  usecase "UC-04.04 Priorizar Ações de Intervenção\ncom Análise de Exequibilidade" as UC0404
+}
+
+CoordGeral --> UC0401
+CoordGeral --> UC0402
+CoordGeral --> UC0403
+CoordGeral --> UC0404
+
+DirEscola --> UC0401
+DirEscola --> UC0402
+DirEscola --> UC0404
+
+CoordCurso --> UC0401
+CoordCurso --> UC0402
+CoordCurso --> UC0403
+CoordCurso --> UC0404
+
+DirAcad --> UC0401
+DirAcad --> UC0402
+DirAcad --> UC0404
+
+DirServ --> UC0401
+DirServ --> UC0404
+
+Sec --> UC0403
+Prof --> UC0403
+Aluno --> UC0403
+Resp --> UC0403
+Fam --> UC0403
+@enduml

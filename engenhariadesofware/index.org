@@ -1,0 +1,27 @@
+#+TITLE: Documentação de Engenharia de Software — Evasão Escolar
+#+AUTHOR: GEPIS
+#+LANGUAGE: pt_BR
+#+STARTUP: overview
+#+OPTIONS: toc:nil num:nil
+
+* Documentação do Projeto
+Bem-vindo à documentação de Engenharia de Software do *Sistema de Acompanhamento
+da Evasão Escolar* (GEPIS), elaborada em alinhamento ao *Acórdão nº 986/2024 –
+TCU – Plenário* (TC 014.924/2023-4).
+
+** Especificação de Casos de Uso (Acórdão nº 986/2024 – TCU – Plenário)
+- [[file:especificacaodecasosdeuso/README.org][Visão Geral, Atores, Diagrama Geral e Matriz de Rastreabilidade]]
+- [[file:especificacaodecasosdeuso/01-gestao-academica-e-dados-discentes/pacote-gestao-academica.org][Pacote 01 — Gestão Acadêmica e Dados Discentes]]
+- [[file:especificacaodecasosdeuso/02-diario-eletronico-e-conformidade-docente/pacote-diario-e-conformidade-docente.org][Pacote 02 — Diário Eletrônico e Conformidade Docente]]
+- [[file:especificacaodecasosdeuso/03-monitoramento-risco-e-retencao/pacote-monitoramento-risco.org][Pacote 03 — Monitoramento de Risco e Retenção]]
+- [[file:especificacaodecasosdeuso/04-planejamento-estrategico-e-priorizacao/pacote-planejamento-estrategico.org][Pacote 04 — Planejamento Estratégico e Priorização]]
+- [[file:especificacaodecasosdeuso/05-intervencoes-e-assistencia-estudantil/pacote-intervencoes-e-assistencia.org][Pacote 05 — Intervenções e Assistência Estudantil]]
+- [[file:especificacaodecasosdeuso/06-avaliacao-governanca-e-relatorios/pacote-avaliacao-e-governanca.org][Pacote 06 — Avaliação, Governança e Relatórios]]
+
+** Especificação de Requisitos
+- [[file:especificacaoderequisitos/README.org][Visão Geral da Engenharia de Requisitos]]
+- [[file:especificacaoderequisitos/00-plano-engenharia-requisitos.org][00 — Plano de Engenharia de Requisitos]]
+- [[file:especificacaoderequisitos/01-elicitacao-e-analise.org][01 — Elicitação e Análise]]
+- [[file:especificacaoderequisitos/02-documento-de-requisitos.org][02 — Documento de Requisitos]]
+- [[file:especificacaoderequisitos/03-validacao.org][03 — Validação]]
+- [[file:especificacaoderequisitos/04-gerenciamento.org][04 — Gerenciamento]]

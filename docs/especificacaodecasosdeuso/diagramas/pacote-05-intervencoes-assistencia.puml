@@ -1,0 +1,47 @@
+@startuml
+title Pacote 05 — Intervenções e Assistência Estudantil\n(Acórdão nº 986/2024 – TCU – Plenário, itens 9.3.1.1, 9.3.1.2 e Achados 3.1, 3.6, 3.9)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Coordenador Geral" as CoordGeral
+actor "Coordenador de Curso" as CoordCurso
+actor "Diretor de Escola" as DirEscola
+actor "Diretor Acadêmico" as DirAcad
+actor "Funcionário da Secretaria" as Sec
+actor "Professor" as Prof
+actor "Aluno" as Aluno
+actor "Responsável pelo aluno" as Resp
+actor "Familiares" as Fam
+
+rectangle "05. Intervenções e Assistência Estudantil" {
+  usecase "UC-05.01 Registrar e Acompanhar\nIntervenções Individuais e Coletivas" as UC0501
+  usecase "UC-05.02 Gerenciar Comunicação e\nEngajamento com Responsáveis/Familiares" as UC0502
+  usecase "UC-05.03 Gerir Auxílios (PNAES) e\nAvaliar Impacto na Permanência" as UC0503
+}
+
+CoordCurso --> UC0501
+CoordCurso --> UC0502
+
+CoordGeral --> UC0501
+CoordGeral --> UC0503
+
+Prof --> UC0501
+Prof --> UC0502
+
+Aluno --> UC0501
+Aluno --> UC0502
+Aluno --> UC0503
+
+Resp --> UC0501
+Resp --> UC0502
+Resp --> UC0503
+
+Fam --> UC0501
+Fam --> UC0502
+
+Sec --> UC0502
+Sec --> UC0503
+
+DirAcad --> UC0503
+DirEscola --> UC0503
+@enduml

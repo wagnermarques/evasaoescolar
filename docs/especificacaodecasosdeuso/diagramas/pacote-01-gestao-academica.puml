@@ -1,0 +1,49 @@
+@startuml
+title Pacote 01 — Gestão Acadêmica e Dados Discentes\n(Acórdão nº 986/2024 – TCU – Plenário, itens 9.2, 9.3.3, 9.3.4)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Funcionário da Secretaria" as Sec
+actor "Diretor Acadêmico" as DirAcad
+actor "Diretor de Escola" as DirEscola
+actor "Coordenador Geral" as CoordGeral
+actor "Coordenador de Curso" as CoordCurso
+actor "Aluno" as Aluno
+actor "Responsável pelo aluno" as Resp
+actor "Familiares" as Fam
+
+rectangle "01. Gestão Acadêmica e Dados Discentes" {
+  usecase "UC-01.01 Coletar e Atualizar\nCor/Raça e Renda Per Capita" as UC0101
+  usecase "UC-01.02 Registrar e Validar\nEstudantes com Deficiência e Quilombolas" as UC0102
+  usecase "UC-01.03 Registrar Condições de Acesso,\nÁrea Rural e Transporte" as UC0103
+  usecase "UC-01.04 Registrar Movimentação\ne Motivo Padronizado de Evasão" as UC0104
+  usecase "UC-01.05 Validar e Exportar Dados\nAnuais para a Plataforma Nilo Peçanha" as UC0105
+}
+
+Sec --> UC0101
+Sec --> UC0102
+Sec --> UC0103
+Sec --> UC0104
+Sec --> UC0105
+
+DirAcad --> UC0101
+DirAcad --> UC0102
+DirAcad --> UC0104
+DirAcad --> UC0105
+
+DirEscola --> UC0105
+CoordGeral --> UC0103
+CoordCurso --> UC0104
+
+Aluno --> UC0101
+Aluno --> UC0102
+Aluno --> UC0103
+Aluno --> UC0104
+
+Resp --> UC0101
+Resp --> UC0102
+Resp --> UC0103
+Resp --> UC0104
+
+Fam --> UC0103
+@enduml

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt_BR">
+<head>
+<!-- 2026-11-25 qua 16:31 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pacote 01 — Gestão Acadêmica e Dados Discentes</title>
+<meta name="author" content="GEPIS" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --primary: #4f46e5; --bg: #ffffff; --fg: #1f2937; --muted: #6b7280; --border: #e5e7eb; --code-bg: #f3f4f6; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: var(--fg); background: var(--bg); max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1, h2, h3, h4 { color: #111827; margin-top: 1.75rem; }
+  h1.title { border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-top: 0; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: var(--code-bg); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  img, object, svg { max-width: 100%; height: auto; display: block; margin: 1rem auto; }
+  .figure { text-align: center; margin: 1.5rem 0; }
+  #table-of-contents { background: #f9fafb; border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  #table-of-contents h2 { margin-top: 0; font-size: 1.1rem; }
+  .topnav { background: #f3f4f6; padding: 0.6rem 1rem; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.92rem; }
+  #postamble { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div id="preamble" class="status">
+<div class="topnav"><a href="/evasaoescolar/docs/index.html">Documentação (Início)</a> | <a href="/evasaoescolar/docs/especificacaodecasosdeuso/README.html">Casos de Uso</a> | <a href="/evasaoescolar/docs/especificacaoderequisitos/README.html">Requisitos</a> | <a href="/evasaoescolar/">Aplicação</a></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Pacote 01 — Gestão Acadêmica e Dados Discentes</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org467b9db">1. Visão Geral do Pacote</a></li>
+<li><a href="#org072f50f">2. Diagrama de Casos de Uso do Pacote (PlantUML)</a></li>
+<li><a href="#orgd19cae7">3. Casos de Uso</a>
+<ul>
+<li><a href="#orgfb140aa">3.1. UC-01.01 Coletar e Atualizar Dados de Cor/Raça e Renda Familiar Per Capita</a></li>
+<li><a href="#orgb4e532f">3.2. UC-01.02 Registrar e Validar Dados de Estudantes com Deficiência e Quilombolas</a></li>
+<li><a href="#org4360cf0">3.3. UC-01.03 Registrar Condições de Acesso, Residência Rural e Demanda de Transporte</a></li>
+<li><a href="#org78f3e53">3.4. UC-01.04 Registrar Movimentação Acadêmica e Motivo Padronizado de Evasão</a></li>
+<li><a href="#orga0a64a6">3.5. UC-01.05 Validar e Exportar Dados Anuais para a Plataforma Nilo Peçanha (PNP)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org467b9db" class="outline-2">
+<h2 id="org467b9db"><span class="section-number-2">1.</span> Visão Geral do Pacote</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Este pacote agrupa as <i>features</i> e casos de uso responsáveis pelo cadastro,
+coleta, atualização e validação de dados discentes, socioeconômicos e de
+trajetória acadêmica, garantindo a qualidade das estatísticas oficiais enviadas à
+Plataforma Nilo Peçanha (PNP) e a redução de lacunas informacionais apontadas no
+<b>Acórdão nº 986/2024 – TCU – Plenário</b> (TC 014.924/2023-4).
+</p>
+</div>
+</div>
+<div id="outline-container-org072f50f" class="outline-2">
+<h2 id="org072f50f"><span class="section-number-2">2.</span> Diagrama de Casos de Uso do Pacote (PlantUML)</h2>
+<div class="outline-text-2" id="text-2">
+
+<figure id="orgcfbf26d">
+<img src="../diagramas/pacote-01-gestao-academica.svg" alt="pacote-01-gestao-academica.svg" class="org-svg">
+
+<figcaption><span class="figure-number">Figura 1: </span>Pacote 01 — Gestão Acadêmica e Dados Discentes</figcaption>
+</figure>
+
+<p>
+Fonte PlantUML: <a href="../diagramas/pacote-01-gestao-academica.puml">pacote-01-gestao-academica.puml</a>
+</p>
+</div>
+</div>
+<div id="outline-container-orgd19cae7" class="outline-2">
+<h2 id="orgd19cae7"><span class="section-number-2">3.</span> Casos de Uso</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-orgfb140aa" class="outline-3">
+<h3 id="orgfb140aa"><span class="section-number-3">3.1.</span> UC-01.01 Coletar e Atualizar Dados de Cor/Raça e Renda Familiar Per Capita</h3>
+<div class="outline-text-3" id="text-3-1">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Módulo de Coleta Socioeconômica Contínua (Ingressantes e Matrículas em Curso).</li>
+<li><b>Referência ao Acórdão:</b>
+Atende diretamente ao <b>item 9.3.4</b> do Acórdão nº 986/2024 – TCU – Plenário, que
+recomenda às instituições de ensino a <b>"coleta de informações de cor/raça e de
+renda familiar per capita dos estudantes para disseminação anual na Plataforma
+Nilo Peçanha, abrangendo tanto os novos ingressantes, quanto os estudantes com
+matrícula em curso, dos quais ainda não foram coletadas essas informações"</b>.
+Conforme o <b>Achado 3.8 (itens 105-108, 113-116 e 122)</b>, as maiores taxas de
+evasão em 2022 ocorreram justamente nos registros com informação "não declarada"
+(53,21% na graduação e 43,34% nos técnicos por raça; 60,27% na graduação e
+49,84% nos técnicos por renda), buscando-se reduzir o percentual de não
+informação para menos de 10%.</li>
+<li><b>Descrição:</b> Permite a coleta estruturada de autodeclaração de cor/raça e
+renda familiar per capita no ato da matrícula e por meio de campanhas de
+recadastramento para alunos com matrícula em curso sem essa informação.</li>
+<li><b>Pré-condições:</b>
+<ol class="org-ol">
+<li>Estudante ingressante em processo de matrícula ou estudante com matrícula
+ativa com campo <code>cor/raça</code> ou <code>renda per capita</code> marcado como "não declarada".</li>
+<li>Parametrização das categorias oficiais do Guia de Referência Metodológica da PNP.</li>
+</ol></li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>No ato da matrícula (ou via portal do estudante em campanha semestral), o
+sistema apresenta formulário com os campos de cor/raça e renda familiar per capita.</li>
+<li>O <b>Aluno</b> ou o <b>Responsável pelo aluno</b> (quando menor ou incapaz) preenche os
+dados, visualizando nota explicativa sobre a importância da informação para
+políticas públicas de permanência (conforme item 119 do Relatório do Acórdão 986/2024).</li>
+<li>Caso o preenchimento ocorra presencialmente, o <b>Funcionário da Secretaria</b>
+registra os dados no sistema mediante conferência documental, quando aplicável.</li>
+<li>O sistema valida o formato, calcula automaticamente a renda familiar per capita
+a partir da renda bruta familiar e do número de dependentes e registra a data
+de atualização.</li>
+<li>O <b>Diretor Acadêmico</b> acompanha o painel de completude dos dados por curso e
+identifica turmas/campi abaixo da meta institucional (&lt; 10% sem declaração).</li>
+</ol></li>
+<li><b>Fluxos Alternativos:</b>
+<ul class="org-ul">
+<li><b>A1 — Opção expressa por não declarar:</b> Caso o <b>Aluno</b> ou <b>Responsável pelo
+aluno</b> opte formalmente por não declarar (art. 118, "a", do Relatório), o
+sistema exige confirmação explícita da recusa para diferenciá-la de "ausência de coleta".</li>
+<li><b>A2 — Pendência em matrícula em curso:</b> Na rematrícula ou acesso ao portal, o
+sistema exibe lembrete não bloqueante solicitando a atualização dos dados faltantes.</li>
+</ul></li>
+<li><b>Pós-condições:</b> Dados socioeconômicos armazenados com histórico de versão e
+disponíveis para o cálculo de risco e exportação anual à PNP.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb4e532f" class="outline-3">
+<h3 id="orgb4e532f"><span class="section-number-3">3.2.</span> UC-01.02 Registrar e Validar Dados de Estudantes com Deficiência e Quilombolas</h3>
+<div class="outline-text-3" id="text-3-2">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Cadastro Inclusivo de Estudantes com Deficiência e Quilombolas.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende ao <b>item 9.2</b> do Acórdão nº 986/2024 – TCU – Plenário, que recomenda a
+<b>"coleta, validação e disseminação na Plataforma Nilo Peçanha de dados e
+estatísticas oficiais sobre estudantes com deficiência e estudantes quilombolas
+matriculados nas instituições de ensino da Rede Federal EPCT, abrangendo tanto
+os novos ingressantes, quanto os estudantes com matrícula em curso"</b>, em
+alinhamento às Estratégias 11.9 e 11.10 do PNE (Lei 13.005/2014) e à Lei
+14.723/2023 (Lei de Cotas). Conforme o <b>item 110 do Relatório (Achado 3.8)</b>,
+adota como padrão referencial os campos dos Censos Escolar e da Educação
+Superior do Inep (deficiência, transtorno global do desenvolvimento ou altas
+habilidades/superdotação, por tipo). Também apoia o <b>item 9.3.1.1</b> (atenção a
+grupos vulneráveis socioeconomicamente).</li>
+<li><b>Descrição:</b> Permite o registro detalhado de deficiência, transtorno global do
+desenvolvimento (TGD), altas habilidades/superdotação e pertencimento a
+comunidade quilombola, tanto para ingressantes quanto para alunos já matriculados.</li>
+<li><b>Pré-condições:</b> Tabela padronizada de tipos de deficiência/TGD/altas habilidades
+(padrão Inep) configurada no sistema.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Aluno</b> ou <b>Responsável pelo aluno</b> informa no formulário cadastral ou de
+recadastramento se possui deficiência/TGD/altas habilidades (com seleção por
+tipo) e/ou se é oriundo de comunidade quilombola.</li>
+<li>O <b>Funcionário da Secretaria</b> recebe a declaração e, quando necessário para
+políticas afirmativas ou atendimento especializado, anexa a documentação
+comprobatória digitalizada.</li>
+<li>O sistema sinaliza o estudante para eventual necessidade de acessibilidade ou
+acompanhamento pedagógico específico.</li>
+<li>O <b>Diretor Acadêmico</b> audita e valida os registros antes da consolidação para
+os censos oficiais e para a Plataforma Nilo Peçanha.</li>
+</ol></li>
+<li><b>Fluxos Alternativos:</b>
+<ul class="org-ul">
+<li><b>A1 — Levantamento em matrículas em curso:</b> O <b>Funcionário da Secretaria</b> gera
+lista de estudantes ativos sem informação preenchida e dispara solicitação de
+atualização via portal ou atendimento presencial.</li>
+</ul></li>
+<li><b>Pós-condições:</b> Estudantes com deficiência e quilombolas devidamente
+identificados na base acadêmica para estatísticas oficiais e ações afirmativas.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4360cf0" class="outline-3">
+<h3 id="org4360cf0"><span class="section-number-3">3.3.</span> UC-01.03 Registrar Condições de Acesso, Residência Rural e Demanda de Transporte</h3>
+<div class="outline-text-3" id="text-3-3">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Mapeamento de Fatores Externos de Acesso e Transporte Escolar.</li>
+<li><b>Referência ao Acórdão:</b>
+Baseado no <b>Achado 3.1 (itens 20, 24 e 30)</b> do Acórdão nº 986/2024 – TCU –
+Plenário, que identificou que 94% das instituições relataram ausência de
+transporte público para estudantes residentes em áreas rurais, impactando a
+permanência e o êxito escolar, bem como no <b>item 9.3.1.1</b> (redução de
+desigualdades de grupos vulneráveis).</li>
+<li><b>Descrição:</b> Registra zona de residência (urbana/rural), distância até o campus,
+meio de deslocamento utilizado e eventuais barreiras de acesso (transporte,
+alimentação, conectividade).</li>
+<li><b>Pré-condições:</b> Estudante com matrícula ativa ou em ingresso.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Aluno</b>, <b>Responsável pelo aluno</b> ou <b>Familiares</b> (apoiando o preenchimento)
+informam endereço completo, zona (urbana ou rural) e condições de transporte.</li>
+<li>Caso resida em área rural ou indique dificuldade de deslocamento, o sistema
+registra a demanda de transporte escolar e alimentação.</li>
+<li>O <b>Funcionário da Secretaria</b> confere o comprovante de residência quando
+necessário para programas de auxílio.</li>
+<li>O <b>Coordenador Geral</b> visualiza o mapa de demandas externas para subsidiar
+parcerias com estados/municípios (conforme <b>item 29 do Voto</b> sobre uso de
+veículos escolares) e priorização de assistência estudantil.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Fatores externos de vulnerabilidade de acesso vinculados ao
+perfil do estudante para análise de risco e planejamento de intervenções.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org78f3e53" class="outline-3">
+<h3 id="org78f3e53"><span class="section-number-3">3.4.</span> UC-01.04 Registrar Movimentação Acadêmica e Motivo Padronizado de Evasão</h3>
+<div class="outline-text-3" id="text-3-4">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Registro Estruturado de Causas de Evasão e Desligamento.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende ao <b>Achado 3.7 (item 96)</b> e ao <b>item 9.3.3</b> do Acórdão nº 986/2024 – TCU –
+Plenário, que apontam a carência nos sistemas acadêmicos de <b>"registro das causas
+de evasão"</b> e de informações ágeis sobre trajetória (frequência, retenção e
+evasão). Alinha-se também ao conceito de estudante evadido da Portaria-Setec
+146/2021 (item 14 do Relatório) e às categorias de causas (individuais, internas
+e externas) da Figura 2 do Relatório.</li>
+<li><b>Descrição:</b> Padroniza o registro de trancamento, transferência, abandono ou
+desligamento com classificação obrigatória da causa declarada ou identificada.</li>
+<li><b>Pré-condições:</b> Taxonomia de causas de evasão (fatores individuais, internos à
+instituição e externos à instituição) cadastrada no sistema.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>Ao processar solicitação de desligamento/transferência ou identificar abandono
+por decurso de prazo, o <b>Funcionário da Secretaria</b> seleciona o tipo de
+movimentação acadêmica.</li>
+<li>O sistema exige a seleção de pelo menos uma causa principal e permite causas
+secundárias, além de registro de entrevista de saída com o <b>Aluno</b> ou
+<b>Responsável pelo aluno</b>.</li>
+<li>O <b>Coordenador de Curso</b> pode complementar o registro com parecer pedagógico.</li>
+<li>O <b>Diretor Acadêmico</b> revisa e homologa a movimentação acadêmica.</li>
+<li>O sistema atualiza imediatamente os indicadores de evasão por ciclo, retenção
+e conclusão do curso.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Desligamento formalizado com causa rastreável para o
+ranqueamento quantitativo e qualitativo de fatores de evasão.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga0a64a6" class="outline-3">
+<h3 id="orga0a64a6"><span class="section-number-3">3.5.</span> UC-01.05 Validar e Exportar Dados Anuais para a Plataforma Nilo Peçanha (PNP)</h3>
+<div class="outline-text-3" id="text-3-5">
+<ul class="org-ul">
+<li><b>Feature associada:</b> Validador de Completude e Exportador Oficial para a PNP.</li>
+<li><b>Referência ao Acórdão:</b>
+Atende diretamente aos <b>itens 9.2 e 9.3.4</b> e ao <b>Achado 3.8 (itens 119-122)</b> do
+Acórdão nº 986/2024 – TCU – Plenário, assegurando que a instituição envie
+anualmente à PNP dados completos e validados de cor/raça, renda familiar per
+capita, estudantes com deficiência e estudantes quilombolas, reduzindo a
+subnotificação (&lt; 10% de não declaração).</li>
+<li><b>Descrição:</b> Executa verificações automáticas de consistência e completude na
+base discente e gera o pacote de exportação no padrão da Plataforma Nilo Peçanha.</li>
+<li><b>Pré-condições:</b> Encerramento ou consolidação do ciclo de coleta anual.</li>
+<li><b>Fluxo Principal:</b>
+<ol class="org-ol">
+<li>O <b>Diretor Acadêmico</b> aciona a rotina de pré-validação dos dados para a PNP.</li>
+<li>O sistema verifica campos obrigatórios (cor/raça, renda per capita,
+deficiência/TGD/altas habilidades, quilombola, situação de matrícula) e
+calcula a taxa de "não declarada" por curso e campus.</li>
+<li>Caso existam inconsistências ou taxa de não declaração superior ao limiar
+configurado (ex.: 10%), o sistema gera relatório de pendências para ação do
+<b>Funcionário da Secretaria</b>.</li>
+<li>Após saneamento, o <b>Diretor Acadêmico</b> aprova a geração do arquivo/envio e
+submete relatório resumido de conformidade ao <b>Diretor de Escola</b>.</li>
+</ol></li>
+<li><b>Pós-condições:</b> Dados validados e prontos para disseminação oficial na PNP, com
+trilha de auditoria do envio.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Autor: GEPIS</p>
+<p class="date">Criado em: 2026-11-25 qua 16:31</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

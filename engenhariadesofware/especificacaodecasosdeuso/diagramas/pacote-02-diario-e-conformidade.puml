@@ -1,0 +1,38 @@
+@startuml
+title Pacote 02 — Diário Eletrônico e Conformidade Docente\n(Acórdão nº 986/2024 – TCU – Plenário, item 9.3.3 e Achado 3.7, itens 91, 98-99)
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Professor" as Prof
+actor "Diretor de Serviços" as DirServ
+actor "Diretor Acadêmico" as DirAcad
+actor "Diretor de Escola" as DirEscola
+actor "Coordenador Geral" as CoordGeral
+actor "Coordenador de Curso" as CoordCurso
+actor "Aluno" as Aluno
+actor "Responsável pelo aluno" as Resp
+
+rectangle "02. Diário Eletrônico e Conformidade Docente" {
+  usecase "UC-02.01 Registrar Frequência e\nAvaliações Tempestivamente" as UC0201
+  usecase "UC-02.02 Monitorar Prazos e\nConformidade de Lançamentos Docentes" as UC0202
+  usecase "UC-02.03 Gerenciar Alocação Burocrática\nde Docentes em Ações de Permanência" as UC0203
+}
+
+Prof --> UC0201
+Prof --> UC0202
+Prof --> UC0203
+
+DirServ --> UC0202
+DirServ --> UC0203
+
+DirAcad --> UC0202
+DirEscola --> UC0202
+DirEscola --> UC0203
+
+CoordGeral --> UC0203
+CoordCurso --> UC0201
+CoordCurso --> UC0203
+
+Aluno --> UC0201
+Resp --> UC0201
+@enduml

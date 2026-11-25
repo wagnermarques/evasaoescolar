@@ -12,6 +12,12 @@ diretamente ao *item 9.3.3* e ao *Achado 3.7* do *Acórdão nº 986/2024 – TCU
 Plenário* (TC 014.924/2023-4), bem como às diretrizes da *Seção 4.1 (Sissa)* e
 aos recortes prioritários do *item 9.3.1*.
 
+* Diagrama de Casos de Uso do Pacote (PlantUML)
+#+CAPTION: Pacote 03 — Monitoramento de Risco e Retenção
+[[file:../diagramas/pacote-03-monitoramento-risco.svg]]
+
+Fonte PlantUML: [[file:../diagramas/pacote-03-monitoramento-risco.puml][pacote-03-monitoramento-risco.puml]]
+
 * Casos de Uso
 
 ** UC-03.01 Consultar Painéis de Trajetória e Desempenho em Múltiplos Níveis de Agregação

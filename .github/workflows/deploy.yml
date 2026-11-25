@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'frontend/**'
+      - 'engenhariadesofware/**'
+      - 'docs/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -39,6 +41,14 @@ jobs:
       - run: npm run build
         env:
           APP_BASE: /evasaoescolar/
+
+      - name: Include project documentation in Pages artifact
+        working-directory: .
+        run: |
+          if [ -d docs ]; then
+            mkdir -p frontend/dist/docs
+            cp -r docs/* frontend/dist/docs/
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
