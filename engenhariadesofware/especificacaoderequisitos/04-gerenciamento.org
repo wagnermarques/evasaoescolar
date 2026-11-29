@@ -3,7 +3,7 @@
 #+STARTUP: overview
 #+TODO: SOLICITADA EM-ANALISE | APROVADA REJEITADA IMPLEMENTADA
 
-* Requisitos permanentes e voláteis (Sommerville, seção 4.7)
+* Requisitos permanentes e voláteis (Sommerville, 2011, seção 4.7, p. 76–77)
 - *Permanentes:* derivam da atividade central da organização
   (ex.: acompanhar a frequência dos alunos).
 - *Voláteis:* tendem a mudar (ex.: critérios de risco, normas da Secretaria,
@@ -33,7 +33,7 @@ requisitos removidos não são reutilizados.
 - Este repositório Git (histórico de versões dos =.org=).
 - Issues do GitHub para solicitações de mudança, com rótulo =requisito=.
 
-* Gerenciamento de mudanças (Sommerville, fig. 4.19)
+* Gerenciamento de mudanças (Sommerville, 2011, seção 4.7.2, fig. 4.19, p. 79)
 Fluxo: *análise do problema e especificação da mudança* → *análise de
 mudança e custos* → *implementação da mudança*.
 

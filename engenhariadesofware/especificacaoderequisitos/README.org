@@ -7,24 +7,25 @@
 * Sobre esta pasta
 Esta pasta reúne os artefatos de Engenharia de Requisitos (ER) do projeto,
 organizados segundo o processo descrito por Ian Sommerville em
-/Engenharia de Software/ (cap. 4 — Engenharia de Requisitos).
+/Engenharia de Software/ (9. ed., 2011, cap. 4 — Engenharia de Requisitos, p. 57–82).
 
-Sommerville descreve a ER como um processo iterativo (modelo em espiral)
-com três atividades principais, sustentadas pelo gerenciamento de requisitos:
+Sommerville (2011, p. 57–82) descreve a ER como um processo iterativo (modelo em
+espiral, p. 69) com três atividades principais, sustentadas pelo gerenciamento de
+requisitos:
 
-1. *Elicitação e análise* — descobrir os requisitos junto aos /stakeholders/.
-2. *Especificação* — registrar requisitos de usuário e de sistema.
-3. *Validação* — verificar se os requisitos definem o sistema que o cliente quer.
-4. *Gerenciamento* — controlar mudanças e rastreabilidade ao longo do tempo.
+1. *Elicitação e análise* (seção 4.5, p. 70–75) — descobrir os requisitos junto aos /stakeholders/.
+2. *Especificação* (seções 4.2–4.3, p. 63–68) — registrar requisitos de usuário e de sistema.
+3. *Validação* (seção 4.6, p. 75–76) — verificar se os requisitos definem o sistema que o cliente quer.
+4. *Gerenciamento* (seção 4.7, p. 76–80) — controlar mudanças e rastreabilidade ao longo do tempo.
 
 * Mapa dos arquivos
-| Arquivo                                  | Atividade (Sommerville)          | Conteúdo                                              |
-|------------------------------------------+----------------------------------+-------------------------------------------------------|
-| [[file:00-plano-engenharia-requisitos.org]]  | Visão geral do processo          | Plano, iterações, papéis, critérios de pronto         |
-| [[file:01-elicitacao-e-analise.org]]         | Elicitação e análise             | Stakeholders, roteiros de entrevista, cenários        |
-| [[file:02-documento-de-requisitos.org]]      | Especificação                    | Documento de requisitos (estrutura do livro, fig 4.17) |
-| [[file:03-validacao.org]]                    | Validação                        | Checklist de revisão, protótipos, casos de teste      |
-| [[file:04-gerenciamento.org]]                | Gerenciamento de requisitos      | Identificação, rastreabilidade, controle de mudanças  |
+| Arquivo                                  | Atividade (Sommerville, 2011)          | Conteúdo                                                      |
+|------------------------------------------+----------------------------------------+---------------------------------------------------------------|
+| [[file:00-plano-engenharia-requisitos.org]]  | Visão geral do processo (p. 69)        | Plano, iterações, papéis, critérios de pronto                 |
+| [[file:01-elicitacao-e-analise.org]]         | Elicitação e análise (p. 70–75)        | Stakeholders, roteiros de entrevista, cenários                |
+| [[file:02-documento-de-requisitos.org]]      | Especificação (p. 59–68; cap. 5, p. 83) | Documento de requisitos (estrutura do livro, fig. 4.17, p. 64–65) |
+| [[file:03-validacao.org]]                    | Validação (p. 75–76)                   | Checklist de revisão, protótipos, casos de teste              |
+| [[file:04-gerenciamento.org]]                | Gerenciamento de requisitos (p. 76–80) | Identificação, rastreabilidade, controle de mudanças          |
 
 * Como trabalhar com estes arquivos
 - Cada requisito é um /heading/ Org com um bloco =:PROPERTIES:= (ID, tipo,
@@ -33,3 +34,6 @@ com três atividades principais, sustentadas pelo gerenciamento de requisitos:
 - Requisitos ainda não confirmados por um stakeholder levam a tag
   =:HIPOTESE:=. Eles *não* devem ser implementados antes da validação.
 - Exportação: =C-c C-e h o= (HTML) ou =C-c C-e l p= (PDF via LaTeX).
+
+* Referência bibliográfica
+- SOMMERVILLE, Ian. /Engenharia de Software/. 9. ed. São Paulo: Pearson Prentice Hall, 2011. (Cap. 4: Engenharia de requisitos, p. 57–82; Cap. 5: Modelagem de sistemas, p. 83–104).

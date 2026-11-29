@@ -4,12 +4,12 @@
 #+TODO: TODO EM-REVISAO | APROVADO REJEITADO
 
 * Por que validar
-Segundo Sommerville, corrigir um erro de requisito depois da entrega pode
+Segundo Sommerville (2011, seção 4.6, p. 75), corrigir um erro de requisito depois da entrega pode
 custar até 100 vezes mais do que corrigir um erro de implementação. A
 validação verifica se os requisitos definem o sistema que o cliente
 realmente quer.
 
-* Verificações (Sommerville, seção 4.6)
+* Verificações (Sommerville, 2011, seção 4.6, p. 75–76)
 Aplique a cada requisito:
 | Verificação        | Pergunta                                                         |
 |--------------------+------------------------------------------------------------------|
@@ -19,7 +19,7 @@ Aplique a cada requisito:
 | Realismo           | Pode ser implementado com a tecnologia, prazo e orçamento atuais? |
 | Verificabilidade   | É possível escrever um teste que mostre que ele foi atendido?    |
 
-* Técnicas
+* Técnicas (Sommerville, 2011, seção 4.6, p. 76)
 - *Revisões de requisitos* — leitura sistemática com stakeholders.
 - *Prototipação* — modelo executável/telas para usuários experimentarem.
 - *Geração de casos de teste* — se é difícil escrever o teste, o requisito

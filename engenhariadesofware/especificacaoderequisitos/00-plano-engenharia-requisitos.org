@@ -5,9 +5,9 @@
 
 * Objetivo
 Definir /como/ os requisitos do sistema serão descobertos, documentados,
-validados e mantidos, seguindo o processo de ER de Sommerville.
+validados e mantidos, seguindo o processo de ER de Sommerville (2011, cap. 4, p. 57–82).
 
-* Processo em espiral (Sommerville, fig. 4.12)
+* Processo em espiral (Sommerville, 2011, seção 4.4, fig. 4.12, p. 69)
 Cada volta da espiral passa pelas três atividades e produz uma versão mais
 detalhada do documento de requisitos:
 

@@ -4,7 +4,7 @@
 #+OPTIONS: toc:2 num:t
 #+COLUMNS: %40ITEM %ID %TIPO %PRIORIDADE %STATUS %FONTE
 
-# Estrutura baseada em Sommerville, fig. 4.17 (derivada da IEEE 830).
+# Estrutura baseada em Sommerville (2011, seção 4.2, fig. 4.17, p. 64–65; derivada da IEEE 830).
 # Convenções:
 #  - Requisitos de usuário: RU-NN  | Requisitos funcionais de sistema: RF-NN
 #  - Requisitos não funcionais: RNF-NN | Requisitos de domínio: RD-NN
@@ -46,7 +46,7 @@ apoiar o acompanhamento das ações tomadas.
 
 * Definição dos requisitos de usuário
 Linguagem natural, sem detalhes de implementação, compreensível por
-não especialistas (Sommerville, seção 4.3).
+não especialistas (Sommerville, 2011, seção 4.3, p. 65–68).
 
 ** RU-01 Identificar alunos em risco de evasão                  :HIPOTESE:
 :PROPERTIES:
@@ -100,7 +100,7 @@ A camada de apresentação usa o App Shell =fzl-fund-appshell--lit= (ver RNF-08)
 
 * Especificação dos requisitos de sistema
 Versão detalhada dos requisitos de usuário. Use a forma padronizada
-recomendada por Sommerville: "O sistema deve..." para obrigatórios,
+recomendada por Sommerville (2011, seção 4.3, p. 66–68): "O sistema deve..." para obrigatórios,
 "O sistema deveria..." para desejáveis; um requisito por item; com
 justificativa (/rationale/) e critério de aceitação.
 
@@ -191,11 +191,11 @@ justificativa (/rationale/) e critério de aceitação.
   pessoais diretos para usuários com perfil de pesquisador.
 
 ** Requisitos não funcionais
-Classificação de Sommerville (fig. 4.3): requisitos de *produto*
+Classificação de Sommerville (2011, seção 4.1.2, fig. 4.3, p. 61): requisitos de *produto*
 (usabilidade, eficiência, confiança, proteção), *organizacionais*
 (ambientais, operacionais, de desenvolvimento) e *externos*
 (regulatórios, éticos, legais). Devem ser quantificados sempre que possível
-(fig. 4.5: velocidade, tamanho, facilidade de uso, confiabilidade,
+(fig. 4.5, p. 62–63: velocidade, tamanho, facilidade de uso, confiabilidade,
 robustez, portabilidade).
 
 *** RNF-01 Usabilidade (produto)                                 :HIPOTESE:
@@ -332,7 +332,7 @@ O cálculo de frequência deve considerar a exigência de 75% de frequência
 mínima do total de horas letivas.
 
 * Modelos do sistema
-Modelos a produzir na iteração 2 (Sommerville, cap. 5):
+Modelos a produzir na iteração 2 (Sommerville, 2011, cap. 5, p. 83–104):
 - Modelo de contexto (sistema × sistema acadêmico, e-mail, usuários).
 - Diagrama de casos de uso por ator.
 - Diagrama de atividades do fluxo "aluno em risco → intervenção".
