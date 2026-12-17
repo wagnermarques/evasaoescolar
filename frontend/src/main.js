@@ -11,6 +11,7 @@ import './webcomponents/aluno-view.js'
 import './webcomponents/intervencao-view.js'
 import './webcomponents/criterios-view.js'
 import './webcomponents/sobre-view.js'
+import './webcomponents/reuniao-view.js'
 
 const nomeDoAluno = ({ params }) => dadosService.estado.alunos.find((a) => a.id === params.id)?.nome ?? 'Aluno'
 
@@ -55,6 +56,13 @@ createAppShell({
       render: () => html`<criterios-view></criterios-view>`,
     },
     {
+      name: 'reuniao',
+      title: 'Reunião online',
+      match: (segments, query) => pattern('reuniao/:room')(segments, query) ?? pattern('reuniao')(segments, query),
+      render: ({ params, query }) =>
+        html`<reuniao-view room-id=${params?.room ?? ''} expires-at=${query?.exp ?? ''}></reuniao-view>`,
+    },
+    {
       name: 'sobre',
       title: 'Sobre o protótipo',
       match: pattern('sobre'),
@@ -71,8 +79,12 @@ createAppShell({
           { label: 'Painel', icon: 'dashboard', href: '#/' },
           { label: 'Registrar frequência', icon: 'fact_check', href: '#/frequencia' },
           { label: 'Alunos em risco', icon: 'warning', href: '#/risco' },
-          { label: 'Comunicação', icon: 'video_call', href: '#/config/webrtc' },
         ],
+      },
+      {
+        id: 'comunicacao',
+        label: 'Comunicação',
+        items: [{ label: 'Reunião online', icon: 'video_call', href: '#/reuniao' }],
       },
       {
         id: 'coordenacao',
