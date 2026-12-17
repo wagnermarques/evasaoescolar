@@ -71,6 +71,7 @@ createAppShell({
           { label: 'Painel', icon: 'dashboard', href: '#/' },
           { label: 'Registrar frequência', icon: 'fact_check', href: '#/frequencia' },
           { label: 'Alunos em risco', icon: 'warning', href: '#/risco' },
+          { label: 'Comunicação', icon: 'video_call', href: '#/config/webrtc' },
         ],
       },
       {
