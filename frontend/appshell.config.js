@@ -25,6 +25,14 @@ export default defineAppShellConfig({
     dismissDays: 14,
     showInDrawer: true,
   },
+  // Comunicação em tempo real via WebRTC (opt-in)
+  webrtc: {
+    enabled: true,
+    signalingUrl: '',
+    iceServers: ['stun:stun.l.google.com:19302'],
+    keepAwakeDuringCall: true,
+    features: { audio: true, video: true, screenShare: true, dataChannel: true },
+  },
   // Compartilhamento social no menu lateral (A7)
   share: {
     enabled: true,
