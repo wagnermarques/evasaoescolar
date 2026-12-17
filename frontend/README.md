@@ -41,7 +41,8 @@ O `package.json` depende dele como workspace npm.
 | `#/aluno/:id/intervencao`    | Registrar intervenção     | RF-05                         |
 | `#/criterios`                | Critérios de risco        | RF-03                         |
 | `#/sobre`                    | Sobre o protótipo         | —                             |
-| `#/config/acessibilidade`    | (do App Shell)            | RNF-09                        |
+| `#/config/acessibilidade`    | Acessibilidade (App Shell) | RNF-09                        |
+| `#/config/backend`           | Backends do App (App Shell)| RNF-08                        |
 
 - **RF-01:** todos começam presentes e um toque marca a falta. A tela
   cronometra do primeiro toque até salvar e mostra se ficou dentro dos 2 minutos do CT-01.
@@ -54,16 +55,26 @@ O `package.json` depende dele como workspace npm.
 ## Estrutura
 
 ```
+appshell.config.js       config central do App Shell (título, a11y, compartilhamento, backends)
+.env.example             template de variáveis de ambiente do app (VITE_APPSHELL_*)
 src/
-  main.js                  createAppShell(): rotas, drawer, sino de alertas
-  data/seed.js             gerador da escola fictícia
-  services/risco.js        motor de risco (puro, testado em risco.test.js)
+  main.js                createAppShell(): rotas, drawer, eventos do ciclo de vida
+  data/seed.js           gerador da escola fictícia
+  services/risco.js      motor de risco (puro, testado em risco.test.js)
   services/dados-service.js  estado no localStorage + DadosController (Lit)
   webcomponents/*-view.js  uma tela por rota
 ```
+
+## Recursos do App Shell Integrados
+
+- **Configuração Declarativa Central (`appshell.config.js`):** título, acessibilidade (RNF-09), compartilhamento social e declaração de backends consolidados.
+- **Compartilhamento Social no Drawer:** painel sanfonado para WhatsApp, Telegram, X, Facebook, LinkedIn e Copiar link formatado para o domínio da aplicação.
+- **Gestão de Backends (`#/config/backend`):** tela para visualização de endereço, origem de configuração e estado de conexão com o servidor de API.
+- **Eventos do Ciclo de Vida (`shellEvents`):** receptores para monitorar conectividade, mudanças de rota e inicialização da casca.
 
 ## Fora desta fase
 
 RF-02 (importação CSV), RF-06 (relatórios), RF-07 (exportação anonimizada),
 RNF-04 (perfis e log de acesso), backend no fzlbpms (bundle Camel/Karaf) e login obrigatório. O GA4
-do App Shell fica desligado (`analytics: null`) até se decidir sobre usuários menores de idade.
+do App Shell fica desligado (`analytics: { provider: 'none' }`) até se decidir sobre usuários menores de idade.
+

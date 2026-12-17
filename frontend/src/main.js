@@ -1,7 +1,6 @@
 import { html } from 'lit'
 import { createAppShell, pattern } from 'fzl-fund-appshell--lit'
 import 'fzl-fund-appshell--lit/styles/theme.css'
-import appshell from '../appshell.config.js'
 import { dadosService } from './services/dados-service.js'
 import './webcomponents/md-imports.js'
 import './webcomponents/alertas-indicador.js'
@@ -15,9 +14,11 @@ import './webcomponents/sobre-view.js'
 
 const nomeDoAluno = ({ params }) => dadosService.estado.alunos.find((a) => a.id === params.id)?.nome ?? 'Aluno'
 
+// Só o que é código aqui. Valores declarativos (título, acessibilidade,
+// compartilhamento, backends, analytics) ficam no appshell.config.js e
+// chegam mesclados automaticamente pelo build (A6.0).
 createAppShell({
   mount: '#app',
-  title: appshell.title,
   home: () => html`<painel-view></painel-view>`,
 
   // Todas as telas são rotas do App Shell (critério de aceitação do RNF-08).
@@ -87,7 +88,8 @@ createAppShell({
 
   headerActions: () => html`<alertas-indicador></alertas-indicador>`,
 
-  // Sem analytics nesta fase: o uso de GA4 com usuários menores de idade é
-  // um dos "Pontos a negociar decorrentes do RNF-08".
-  analytics: null,
+  // Listeners dos eventos do ciclo de vida do shell (A5)
+  on: {
+    'shell:ready': () => console.info('[evasaoescolar] Shell inicializado'),
+  },
 })

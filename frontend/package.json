@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "appshell"
+    "fzl-fund-ui/packages/*",
+    "fzl-fund-ui/webcomponents-es6",
+    "fzl-fund-ui/webcomponents-lit",
+    "fzl-fund-ui/webcomponents-angular",
+    "fzl-fund-ui/appshell-lit"
   ],
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm --prefix fzl-fund-ui run build:tokens && npm --prefix fzl-fund-ui run build:lit",
     "build": "vite build",
     "preview": "vite preview",
     "serve": "npm run build && npm run preview",
